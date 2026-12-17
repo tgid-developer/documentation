@@ -26,7 +26,7 @@ Having the authorization header, you can now make a request to our endpoint to g
 Environment | Link 
 ---------|----------
  Production | https://pxapi.thesafeway.com.br/oauth/token
- Tests | https://test.thesafeway.com.br:9773/oauth/token
+ Tests | https://test.thesafeway.com.br/oauth/token
 
 **Method:** POST
 

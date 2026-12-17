@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "f71c1b62-4d45-4cdd-9ab1-bdeffa51f50d",
     "name": "TGID API - External",
-    "description": "TGID API collection for integration with our payment method.\n\n[Click here to access the complete documentation](https://thesafeway.stoplight.io/)\n\n# Getting started\n\nTo begin navigating through our endpoints, its important to set up some variables.\n\n1. Click on the \"Variables\" tab\n    \n2. Fill in both the \"Initial value\" and \"Current value\" of the following variables:\n    \n\n- baseUrl: Environment setup. For sandbox, you should use \"[https://test.thesafeway.com.br:9773\"](https://test.thesafeway.com.br:9773)\n    \n- clientId: Client ID that was sent to you by an Administrator\n    \n- secretId: Secret ID that was sent to you by an Administrator\n    \n- username: Username used to log in\n    \n- password: Password used to log in\n    \n\n# Authenticating\n\nAfter you have set all of the variables in the previous step, you can generate your token and access our endpoints. TGID's API uses the OAuth 2.0 protocol for authorization.\n\nTo generate your access token, follow the following steps:\n\n1. Click on the \"Authorization\" tab and scroll to the end of the page.\n    \n2. Click on \"Get new access token\"\n    \n3. If all of the variables are correctly set, you should see a confirmation popup.\n    \n4. Click \"Proceed\" and then on \"Use token\". You should now be able to access our endpoints.\n    \n\n> After some time, this generated access token will expire. When it does, just follow these steps again to get a new token.",
+    "description": "TGID API collection for integration with our payment method.\n\n[Click here to access the complete documentation](https://thesafeway.stoplight.io/)\n\n# Getting started\n\nTo begin navigating through our endpoints, its important to set up some variables.\n\n1. Click on the \"Variables\" tab\n    \n2. Fill in both the \"Initial value\" and \"Current value\" of the following variables:\n    \n\n- baseUrl: Environment setup. For sandbox, you should use \"[https://test.thesafeway.com.br\"](https://test.thesafeway.com.br)\n    \n- clientId: Client ID that was sent to you by an Administrator\n    \n- secretId: Secret ID that was sent to you by an Administrator\n    \n- username: Username used to log in\n    \n- password: Password used to log in\n    \n\n# Authenticating\n\nAfter you have set all of the variables in the previous step, you can generate your token and access our endpoints. TGID's API uses the OAuth 2.0 protocol for authorization.\n\nTo generate your access token, follow the following steps:\n\n1. Click on the \"Authorization\" tab and scroll to the end of the page.\n    \n2. Click on \"Get new access token\"\n    \n3. If all of the variables are correctly set, you should see a confirmation popup.\n    \n4. Click \"Proceed\" and then on \"Use token\". You should now be able to access our endpoints.\n    \n\n> After some time, this generated access token will expire. When it does, just follow these steps again to get a new token.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "54626665",
     "_collection_link": "https://go.postman.co/collection/54626665-f71c1b62-4d45-4cdd-9ab1-bdeffa51f50d?source=collection_link"
@@ -2067,7 +2067,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "https://test.thesafeway.com.br:9773/companies/from-token?date=20/10/2024",
+                  "raw": "https://test.thesafeway.com.br/companies/from-token?date=20/10/2024",
                   "protocol": "https",
                   "host": [
                     "test",
@@ -2075,7 +2075,6 @@
                     "com",
                     "br"
                   ],
-                  "port": "9773",
                   "path": [
                     "companies",
                     "from-token"
@@ -2806,7 +2805,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "https://test.thesafeway.com.br:9773",
+      "value": "https://test.thesafeway.com.br",
       "type": "string"
     },
     {

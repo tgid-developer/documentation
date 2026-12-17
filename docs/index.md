@@ -40,7 +40,7 @@ To create a fork of the collection, click on the button:
 
 ## Sandbox
 
-For testing purposes, TGID has a sandbox environment, which can be accessed through the URL <b>https://test.thesafeway.com.br:9773</b>, using the tokens that were sent to you.
+For testing purposes, TGID has a sandbox environment, which can be accessed through the URL <b>https://test.thesafeway.com.br</b>, using the tokens that were sent to you.
 
 ## Production
 
