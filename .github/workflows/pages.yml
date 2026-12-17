@@ -1,0 +1,66 @@
+# Valida a spec e os guias e publica o site no GitHub Pages.
+#
+# - Pull request: só valida. Se a validação falhar, o check fica vermelho
+#   (e bloqueia o merge, se a branch main exigir esse check).
+# - Push na main: valida e, se passar, publica. Se falhar, o site no ar
+#   continua com a versão anterior.
+#
+# Requer: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Validar e publicar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validar spec e guias
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Spectral (bloqueia em erro, avisos só aparecem)
+        run: npx --yes @stoplight/spectral-cli@6.17.1 lint "specs/*.json" --fail-severity=error
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Conferir guias e montar o site
+        run: python3 tools/build_site.py
+
+      - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    name: Publicar
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,24 @@
+[
+  {
+    "group": "Getting started",
+    "items": [
+      { "file": "index.md", "title": "Introduction" },
+      { "file": "resource_authentication.md", "title": "Authentication" },
+      { "file": "resource_pix.md", "title": "Pix" },
+      { "file": "webhook.md", "title": "Webhook" },
+      { "file": "x_resource_errors.md", "title": "Response codes and errors" }
+    ]
+  },
+  {
+    "group": "Resources",
+    "items": [
+      { "file": "resource_deposits.md", "title": "Deposits" },
+      { "file": "resource-creditCardDeposits.md", "title": "Credit Card Deposits" },
+      { "file": "resource-sdk.md", "title": "Safeway SDK" },
+      { "file": "resource_withdrawal.md", "title": "Withdrawals" },
+      { "file": "resource_bankAccount.md", "title": "Bank Accounts" },
+      { "file": "resource_companies.md", "title": "Companies" },
+      { "file": "resource_extract.md", "title": "Extract" }
+    ]
+  }
+]

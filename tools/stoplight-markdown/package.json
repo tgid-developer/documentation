@@ -1,0 +1,19 @@
+{
+  "name": "stoplight-markdown-bundle",
+  "private": true,
+  "description": "Gera assets/vendor/stoplight-markdown.js: o componente de markdown do Stoplight empacotado para o navegador.",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --format=esm --minify --target=es2019 --define:process.env.NODE_ENV='\"production\"' --define:global=globalThis --legal-comments=none --inject:./shim.js --outfile=../../assets/vendor/stoplight-markdown.js"
+  },
+  "dependencies": {
+    "@stoplight/markdown-viewer": "5.7.2",
+    "@stoplight/mosaic": "1.53.6",
+    "@stoplight/mosaic-code-viewer": "1.53.6",
+    "buffer": "6.0.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

@@ -1,0 +1,5312 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "SafeWay",
+    "description": "Safeway API",
+    "contact": {
+      "name": "SafeWay",
+      "url": "https://thesafeway.com.br/",
+      "email": "contato@thesafeway.com.br"
+    },
+    "license": {
+      "name": "MIT Licence",
+      "url": "https://opensource.org/licenses/mit-license.php"
+    },
+    "version": "1.0"
+  },
+  "tags": [
+    {
+      "name": "Bank account"
+    },
+    {
+      "name": "Companies"
+    },
+    {
+      "name": "Deposits"
+    },
+    {
+      "name": "Credit Card"
+    },
+    {
+      "name": "Extracts"
+    },
+    {
+      "name": "Settings"
+    },
+    {
+      "name": "Topazio"
+    },
+    {
+      "name": "Webhook"
+    },
+    {
+      "name": "Withdrawals"
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://pxapi.thesafeway.com.br",
+      "description": "Production server"
+    },
+    {
+      "url": "https://test.thesafeway.com.br:9773",
+      "description": "Tests"
+    }
+  ],
+  "security": [
+    {
+      "Authorization": []
+    }
+  ],
+  "paths": {
+    "/settings": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Returns the current active settings",
+        "operationId": "findAll",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "description": "Array of the current active settings.",
+                  "items": {
+                    "$ref": "#/components/schemas/EnumDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Returns all the currently active settings."
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Updates the saved settings",
+        "operationId": "savedSetting",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SettingsDTO"
+                }
+              },
+              "examples": {
+                "Example": {
+                  "value": [
+                    {
+                      "id": 1
+                    },
+                    {
+                      "id": 5
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "description": "Updates the active settings, by sending an array of objects containing the property \"id\" of the setting you want to change.\r\nSend one or more IDs once to activate. Send them again to disable.\r\n\r\n> Please note that these are recommended to manage through the panel, by clicking on: **Your profile > Settings**. "
+      }
+    },
+    "/settings/types": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Returns the available setting types",
+        "operationId": "listAllSettingsTypes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnumDTO"
+                }
+              }
+            }
+          }
+        },
+        "description": "Returns all the possible settings."
+      }
+    },
+    "/withdrawals/{id}": {
+      "get": {
+        "tags": [
+          "Withdrawals"
+        ],
+        "summary": "Returns the withdrawal containing the specified Id",
+        "operationId": "findById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 2,
+            "description": "Withdrawal identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Withdrawal"
+                    },
+                    {
+                      "$ref": "#/components/schemas/WithdrawalCompanyDTO"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You don't have the permission for accessing this.",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return a single withdrawal object, by its withdrawal identifier."
+      },
+      "parameters": [
+        {
+          "schema": {
+            "type": "number"
+          },
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Withdrawal identifier"
+        }
+      ]
+    },
+    "/withdrawals/order-id/{orderId}": {
+      "get": {
+        "tags": [
+          "Withdrawals"
+        ],
+        "summary": "Returns the withdrawal containing the given order-id",
+        "operationId": "findWithdrawalByOrderId",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 2,
+            "description": "Withdrawal's order-id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WithdrawalCompanyDTO"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You don't have the permission for accessing this.",
+            "content": {}
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "description": "Return a single withdrawal object, by its order-id.",
+        "x-stoplight": {
+          "id": "cdwvhxj06gbgg"
+        }
+      },
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "description": "Withdrawal's orderId"
+        }
+      ],
+      "delete": {
+        "summary": "Refuses the withdrawal containing the given order-id",
+        "operationId": "RefuseWithdrawalByOrderId",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request - The withdrawal has already been processed"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "x-stoplight": {
+          "id": "6s40ga6awuz5y"
+        },
+        "description": "Refuses the withdrawal containing the given order-id, if it hasn't already been processed.",
+        "tags": [
+          "Withdrawals"
+        ]
+      }
+    },
+    "/withdrawals": {
+      "post": {
+        "tags": [
+          "Withdrawals"
+        ],
+        "summary": "Inserts a new withdrawal",
+        "operationId": "insert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithdrawalInsertDTO"
+              },
+              "examples": {
+                "Bank account transference (no transferKeyType informed)": {
+                  "value": {
+                    "playerCode": "1",
+                    "name": "Rafael Barros",
+                    "cpf": "22445575885",
+                    "email": "email@email.com",
+                    "value": 10.5,
+                    "currency": "BRL",
+                    "orderId": "23",
+                    "dateOfBirth": "1993-02-20T00:00:00Z",
+                    "cep": "76812656",
+                    "phone": "6929379611",
+                    "bankAccount": {
+                      "bankCode": "001",
+                      "agency": "5946",
+                      "accountCode": "1253589",
+                      "digit": "3",
+                      "type": 1
+                    },
+                    "registeredBankAccount": {
+                      "bankCode": "234",
+                      "agency": "8976",
+                      "accountCode": "2367458",
+                      "digit": "2",
+                      "type": 1
+                    }
+                  }
+                },
+                "Bank account transference": {
+                  "value": {
+                    "playerCode": "1",
+                    "name": "Rafael Barros",
+                    "cpf": "22445575885",
+                    "email": "email@email.com",
+                    "value": 10.5,
+                    "transferKeyType": 2,
+                    "currency": "BRL",
+                    "orderId": "23",
+                    "dateOfBirth": "1993-02-20T00:00:00Z",
+                    "cep": "76812656",
+                    "phone": "6929379611",
+                    "bankAccount": {
+                      "bankCode": "001",
+                      "agency": "5946",
+                      "accountCode": "1253589",
+                      "digit": "3",
+                      "type": 1
+                    },
+                    "registeredBankAccount": {
+                      "bankCode": "234",
+                      "agency": "8976",
+                      "accountCode": "2367458",
+                      "digit": "2",
+                      "type": 1
+                    }
+                  }
+                },
+                "Pix key Transfer": {
+                  "value": {
+                    "playerCode": "1",
+                    "name": "Rafael Barros",
+                    "cpf": "22445575885",
+                    "email": "email@email.com",
+                    "value": 10.5,
+                    "transferKeyType": 3,
+                    "pixKey": "emailpixkey@example.com",
+                    "currency": "BRL",
+                    "orderId": "23",
+                    "dateOfBirth": "1993-02-20T00:00:00Z",
+                    "cep": "76812656",
+                    "phone": "6929379611",
+                    "registeredBankAccount": {
+                      "bankCode": "234",
+                      "agency": "8976",
+                      "accountCode": "2367458",
+                      "digit": "2",
+                      "type": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Withdrawal"
+                },
+                "examples": {
+                  "Example 1": {
+                    "value": {
+                      "id": 12,
+                      "value": 10,
+                      "status": "PROCESSING",
+                      "date": "2023-02-27T14:15:22Z",
+                      "currency": "BRL",
+                      "externalId": "9920193",
+                      "statusDescription": "PROCESSING",
+                      "transferType": "CPF",
+                      "destinationBankCode": "001",
+                      "pixKey": "22445575885",
+                      "customer": {
+                        "id": 32,
+                        "registry": "22445575885",
+                        "email": "email@email.com",
+                        "phone": "6929379611",
+                        "name": "Rafael Barros",
+                        "balance": 99,
+                        "dateOfBirth": "1993-02-20T00:00:00Z",
+                        "cep": "76812656",
+                        "test": false,
+                        "auth": {
+                          "id": 72,
+                          "role": "COMMON",
+                          "username": "rafaelb",
+                          "status": "ACTIVE",
+                          "lastLogin": "2023-01-24T14:15:22Z",
+                          "statusDescription": "ACTIVE",
+                          "statusCod": 1
+                        },
+                        "balanceMask": "R$99,34"
+                      },
+                      "bankAccount": {
+                        "id": 2,
+                        "bankCode": "ITAU",
+                        "type": "CHECKING",
+                        "agency": "5946",
+                        "accountCode": "1253589",
+                        "digit": "3",
+                        "typeDescription": "CHECKINGS"
+                      },
+                      "transferBatch": {
+                        "id": 0,
+                        "batchId": "1234543",
+                        "expiresIn": "2019-08-24T14:15:22Z",
+                        "status": "ACTIVE",
+                        "paymentInfo": "string"
+                      },
+                      "complianceStatus": "ACCEPTED",
+                      "orderId": "23",
+                      "dateMask": "27/02/2023",
+                      "companyName": "Bets",
+                      "valueMask": "R$10,50",
+                      "complianceStatusDescription": "ACCEPTED",
+                      "statusEnumDescription": "PROCESSING"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Using this endpoint, it is possible to create a new withdrawal using either a **bank account transfer** or a **Pix key**. using one of the following formats:\n\n\n### Bank Account\nTo create a withdrawal using the customer's bank account informations, you can define the attribute \"transferKeyType\" with the numeric values \"2\" or \"0\", or not passing it (null).\n\nIn this method, the attribute \"bankAccount\" must be filled.\n\n> In the attribute \"bankAccount.bankCode\", it is required to inform the customer's bank code. The \"[*Returns a list of bank codes*](reference/SafeWay.json/paths/~1withdrawals~1bankCodes/get)\" resource returns a list of bank accounts.\n>\n> You can fill the \"bankCode\" attribute with either the \"**cod**\" or the \"**ispb**\" fields returned from the endpoint. \n\n\n### Pix Key\nTo create a withdrawal using a Pix transference, it is required to define the \"transferKeyType\" attribute to one of the following values:\n- 1 (CPF)\n- 3 (EMAIL)\n- 4 (PHONE)\n- 5 (RANDOM KEY)\nThen, inform the corresponding key in the \"pixKey\" attribute. In a Pix transference, the attribute \"bankAccount\" should not be filled.\n\n#### Important note for Pix transferences\n> Due to some recent laws refering to bet operations, the user is required to inform the bank account that the amount is going to be sent to. They may have up to 3 registered bank accounts for operating.\n>\n> For withdrawals made with Pix format, it is possible to fill the attribute \"registeredBankAccount\" for validation.\n\nFor now, we can test this step by sending the \"registeredBankAccount\" property, with the following body and values:\n\n> For the object to be valid, the properties must have the following values. Otherwise, it will be considered invalid, and the flux will fail:\n>\n> **Account Code**: 2367458 | **Agency**: 8976 |\n> **Digit**: 2 | **Bank Code**: 234 | **Type**: 1\n\n```json\n// These are the values to include in the withdrawal's body, \n// that will return a success\n\"registeredBankAccount\": {\n    \"accountCode\": \"2367458\",\n    \"agency\": \"8976\",\n    \"digit\": \"2\"\n    \"bankCode\": \"234\",\n    \"type\": 1\n}\n```\n\n- If it is not present, this validation will be ignored;\n- If it is present and the values matches the body above, the withdrawal's creation will proceed;\n- If it is present but the values are different, an error will be returned and the flux will be stopped.\n------\nAfter the confirmations and validations, the requested amount will be transfered to your customer.\n"
+      }
+    },
+    "/withdrawals/pix-key/{type}": {
+      "post": {
+        "tags": [
+          "Withdrawals"
+        ],
+        "summary": "Inserts a new withdrawal using a pix-key",
+        "operationId": "insertPixKey",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "description": "1 - CPF;\n 3 - E-mail;\n 4 - Phone;\n 5 - Other",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithdrawalInsertDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Withdrawal"
+                },
+                "examples": {
+                  "Example 1": {
+                    "value": {
+                      "id": 1221,
+                      "value": 1900,
+                      "status": "PROCESSING",
+                      "date": "1711131999000",
+                      "currency": "BRL",
+                      "externalId": "IDPROVIDER1234",
+                      "statusDescription": "PROCESSING",
+                      "transferType": "CPF",
+                      "destinationBankCode": "390",
+                      "pixKey": "123.456.789-95",
+                      "customer": {
+                        "id": 947,
+                        "registry": "123.456.789-95",
+                        "email": "email@gmail.com",
+                        "phone": "+551194739-9302",
+                        "name": "Robert Test",
+                        "balance": 2900,
+                        "dateOfBirth": "1998-09-12",
+                        "cep": "00000000",
+                        "test": false,
+                        "auth": {
+                          "id": 0,
+                          "role": "COMPANY",
+                          "username": "string",
+                          "status": "ACTIVE",
+                          "lastLogin": "2019-08-24T14:15:22Z",
+                          "statusDescription": "string",
+                          "statusCod": 0,
+                          "clientId": "string"
+                        },
+                        "balanceMask": "string"
+                      },
+                      "bankAccount": {
+                        "id": 0,
+                        "bankCode": "BANCOBRASIL",
+                        "type": "CHECKING",
+                        "agency": "string",
+                        "accountCode": "string",
+                        "digit": "string",
+                        "typeDescription": "string"
+                      },
+                      "transferBatch": {
+                        "id": 0,
+                        "batchId": "string",
+                        "expiresIn": "2019-08-24T14:15:22Z",
+                        "status": "ACTIVE",
+                        "paymentInfo": "string"
+                      },
+                      "complianceStatus": "ACCEPTED",
+                      "orderId": "string",
+                      "dateMask": "string",
+                      "companyName": "string",
+                      "valueMask": "string",
+                      "complianceStatusDescription": "string",
+                      "statusEnumDescription": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "<!-- theme: warning -->\n> #### Warning\n> This endpoint will soon be deprecated. It is possible and recommended to achieve the same results by using the [POST /withdrawals](reference/SafeWay.json/paths/~1withdrawals/post) endpoint.\n\nThis endpoint allows to create a withdrawal using PIX. For this, inform the key type on the request url (Key types are available to list on the \"*Return a list of transference types or Pix key types*\" resource), and the PIX key in the property \"pixKey\", in the body of the request.\n\nAfter the confirmations, the requested amount will be transfered to your customer.\n\n> Due to some recent laws refering to bet operations, the user is required to inform the bank account that the amount is going to be sent to. They may have up to 3 registered bank accounts for operating.\n>\n> For withdrawals made with Pix format (by sending the \"pixKey\" parameter), it is possible to send the attribute \"registeredBankAccount\" for validation.\n\nFor now, we can test this step by sending the \"registeredBankAccount\" property, with the following body and values:\n\n> For the object to be valid, the properties must have the following values. Otherwise, it will be considered invalid, and the flux will fail:\n>\n> **Account Code**: 2367458 | **Agency**: 8976 |\n> **Digit**: 2 | **Bank Code**: 234 | **Type**: 1\n\n```json\n// These are the values to include in the withdrawal's body, \n// that will return a success\n\"registeredBankAccount\": {\n    \"accountCode\": \"2367458\",\n    \"agency\": \"8976\",\n    \"digit\": \"2\"\n    \"bankCode\": \"234\",\n    \"type\": 1\n}\n```\n\n- If it is not present, this validation will be ignored;\n- If it is present and the values matches the body above, the withdrawal's creation will proceed;\n- If it is present but the values are different, an error will be returned and the flux will be stopped.",
+        "deprecated": true
+      },
+      "parameters": [
+        {
+          "schema": {
+            "type": "number"
+          },
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "description": "Id of Pix Key (See in withdrawals/key-types)"
+        }
+      ]
+    },
+    "/withdrawals/statuses": {
+      "get": {
+        "tags": [
+          "Withdrawals"
+        ],
+        "summary": "Returns a list of possible status for withdrawals",
+        "operationId": "getWithdrawalStatus",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EnumDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Lists the possible statuses of a withdrawal and its codes. \r\n\r\n> #### Important to know\r\n>\r\n> To see all the possible statuses for a withdrawal, its important to make a request to this endpoint. \r\n\r\nSome of the possible values are: \r\n\r\nCode | Description | Explanation\r\n---------|----------|---------\r\n 1 | Processing | It's the initial status when a withdrawal is requested.\r\n 2 | Received | The withdrawal was transfered and completed.\r\n 3 | Canceled | The withdrawal was manually canceled either in the panel or through the [Cancel Withdrawal](SafeWay.json/paths/~1withdrawals~1order-id~1{orderId}/delete) endpoint.\r\n 4 | Pending | The withdrawal is waiting for some condition to be continued.\r\n 5 | Rejected | The withdrawal could not be made because of one or more of the following conditions: <br/> - The user has any restriction in our compliance module; <br/> - The company does not have enough balance; <br/> - The company does not have enough balance; <br/> - The user is underaged and the company does not allow it; <br/> - The withdrawal was manually rejected by one of the Safeway's admins;\r\n 6 | Refunded | The withdrawal request was initialized or made, but an error happened (either in the provider or in Safeway's system).\r\n 7 | Pending documents | The withdrawal will be created with this status if the user exceeded the initial limit and is required to send their basic documents. After sending the required documents and being approved by Safeway's administrators, the withdrawal will have the status \"Processing\" and follow the regular flux.\r\n 8 | Pending income | The withdrawal will be created with this status if the user exceeded the new limit after sending the initial documents, and is required to declare its incomings. After sending it and being approved by Safeway's administrators, the withdrawal will have the status \"Processing\" and follow the regular flux."
+      }
+    },
+    "/withdrawals/key-types": {
+      "get": {
+        "tags": [
+          "Withdrawals"
+        ],
+        "summary": "Returns a list of transference types or Pix key types",
+        "operationId": "getPixKeyTypes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EnumDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Lists the types of PIX keys and transference types, as well as its codes. Possible values are:\r\n\r\n1 - CPF <br/>\r\n2 - Bank transference <br/>\r\n3 - E-mail <br/>\r\n4 - Phone <br/>\r\n5 - Random key "
+      }
+    },
+    "/withdrawals/bankCodes": {
+      "get": {
+        "tags": [
+          "Withdrawals"
+        ],
+        "summary": "Returns a list of bank codes",
+        "operationId": "getBankCodes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BankCodesEnum"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Lists the bank names and its codes."
+      }
+    },
+    "/deposits/{id}": {
+      "get": {
+        "tags": [
+          "Deposits"
+        ],
+        "summary": "Returns the deposit containing the given id",
+        "operationId": "findById_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Bearer token"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepositCompanyDTO"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You don't have the permission for accessing this.",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Deposit not found.",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return a single deposit object by its deposit identifier."
+      },
+      "parameters": [
+        {
+          "schema": {
+            "type": "number"
+          },
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Deposit identifier (id) "
+        }
+      ]
+    },
+    "/deposits/order-id/{orderId}": {
+      "get": {
+        "tags": [
+          "Deposits"
+        ],
+        "summary": "Returns the deposit containing the given order-id",
+        "operationId": "findDepositByOrderId",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Deposit's order-id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepositCompanyDTO"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You don't have the permission for accessing this.",
+            "content": {}
+          },
+          "404": {
+            "description": "Deposit not found.",
+            "content": {}
+          }
+        },
+        "description": "Return a single deposit object by its order-id.",
+        "x-stoplight": {
+          "id": "pm3dqnxldc0j7"
+        }
+      },
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "description": "Deposit's orderId"
+        }
+      ],
+      "delete": {
+        "summary": "Refuses the deposit containing the given order-id",
+        "operationId": "RefuseDepositByOrderId",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request - The deposit has already been processed"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "x-stoplight": {
+          "id": "6rwnt4avdpkb8"
+        },
+        "description": "Refuses the deposit containing the given order-id, if it hasn't already been processed.",
+        "tags": [
+          "Deposits"
+        ]
+      }
+    },
+    "/deposits": {
+      "post": {
+        "tags": [
+          "Deposits"
+        ],
+        "summary": "Inserts a new deposit",
+        "operationId": "insert_1",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DepositInsertDTO"
+              }
+            }
+          },
+          "required": true,
+          "description": ""
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseDepositInsertDTO"
+                }
+              }
+            }
+          }
+        },
+        "description": "Deposit creation is a key method in SafeWay API: It’s where all intention of payment start’s off.  When creating a deposit, the user informs the intention to deposit, the amount (value x) and identify from which account the amount is coming from.\r\n\r\n## Bank account validation\r\nDue to some recent laws, it is recommended that the bank account used to pay the deposit be validated in your system. \r\n\r\nThis information is obtainable through the webhook response.\r\n\r\n> Although it is not currently available for real validations, it is possible to send a\r\n> mocked bank account for testing. **This is possible by using the attribute \"registeredBankAccount\"**.\r\n\r\n### Sending an account to test the validation flux\r\nBy sending the \"registeredBankAccount\" property with the mocked values below, it will go through the step of account validation.\r\n\r\n<!-- theme: warning -->\r\n> For the object to be valid, the properties **must have the exact following values**. Otherwise, it will be considered invalid, and the deposit's creation will fail:\r\n>\r\n> **Account Code**: 2367458 | **Agency**: 8976 |\r\n> **Digit**: 2 | **Bank Code**: 234 | **Type**: 1\r\n\r\n```json\r\n// Deposit creation DTO\r\n{\r\n    \"value\": \"...\",\r\n    \"orderId\": \"...\",\r\n    ...\r\n    // These are the values to include in the deposit's body, that will return a success\r\n    \"registeredBankAccount\": {\r\n        \"accountCode\": \"2367458\",\r\n        \"agency\": \"8976\",\r\n        \"digit\": \"2\",\r\n        \"bankCode\": \"234\",\r\n        \"type\": 1\r\n    }\r\n}\r\n```\r\n\r\n### Using the returned bank account for validation\r\nTo verify the bank account used to pay the deposit on your system, use the property \"bankAccount\" from the webhook.\r\n\r\n```json\r\n// Webhook's message example\r\n{\r\n    \"orderId\": \"ABC123\",\r\n    \"value\": 1500,\r\n    \"format\": 3,\r\n    ...\r\n    // Object used to validate\r\n    \"bankAccount\":{\r\n        \"bankCode\":\"104\",\r\n        \"agency\":\"1234\",\r\n        \"accountCode\":\"123456789\",\r\n        \"digit\": \"0\",\r\n        \"type\":\"CHECKING\",\r\n        \"ispb\":\"00360305\",\r\n        \"registry\":\"01626242801\",\r\n        \"typeDescription\":\"Conta Corrente\"\r\n    }\r\n}\r\n```\r\n\r\n### Summary\r\n- If the attribute `registeredBankAccount` is not present, this validation will be ignored;\r\n- If it is present in the creation DTO and the values matches the **mocked account**, the deposit's creation will proceed;\r\n- If it is present, but the values **are not the mocked ones**, an error will be returned and the flux will be interrupted."
+      }
+    },
+    "/deposits/statuses": {
+      "get": {
+        "tags": [
+          "Deposits"
+        ],
+        "summary": "Returns a list of possible status for deposits",
+        "operationId": "getDepositStatus",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EnumDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Lists the statuses possible for a deposit and its codes. \n\n> #### Important to know\n>\n> To see all the possible statuses for a deposit, its important to make a request to this endpoint. \n\nSome of the possible values are: <br/>\n\nCode | Description | Explanation\n---------|----------|---------\n 1 | Processing | The initial status for a deposit. Processing means it is not expired and hasn't been paid yet.\n 2 | Received | The deposit was paid and processed successfully.\n 3 | Canceled | Deposits gets canceled status when they expire and hasn't been paid.\n 4 | Refunded | The deposit was paid, but for some reason, it got refunded to the payer.\n 5 | Rejected | The deposit will be rejected if the user that requested it has any restrictions in our compliance module (if it has been blocked, for instance).\n 8 | Requested refund | The company's users can request a refund of a paid deposit (see the [Deposit Reversal endpoint](reference/SafeWay.json/paths/~1deposits~1reversal~1{orderId}/put)). Upon requesting, it'll have this status.\n 9 | Client refunded | After the refund is requested, the value will be sent back to the client and this will be the new status for the transaction.\n 10 | Approved | The credit card deposit was approved.\n 11 | Pending checkout | The credit card deposit was created and is waiting for payment.\n 12 | Partial refunded | The deposit have one or more partial refunds that don't exceed the original value."
+      }
+    },
+    "/deposits/formats": {
+      "get": {
+        "tags": [
+          "Deposits"
+        ],
+        "summary": "Returns a list of deposit formats",
+        "operationId": "getDepositFormats",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EnumDTO"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Lists the formats of the deposit and its codes. The possible values are: <br/><br/>\n\n**1: Bank transference** <br/>\nTransference using the bank account and agency informations. <br/>\n\n**2: Billet** <br/>\nBillet is a printed or virtual voucher with a barcode, payment details, and customer information. It can take one or two days to be received after payment.\n\n**3: Pix** <br/>\nThe default payment method in Safeway. To more details about Pix, check [this section](../docs/resource_pix.md)"
+      }
+    },
+    "/deposits/bankCodes": {
+      "get": {
+        "tags": [
+          "Deposits"
+        ],
+        "summary": "Returns a list with bank codes",
+        "operationId": "getBankCodes_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EnumDTOString"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Lists bank names and its code"
+      }
+    },
+    "/companies/from-token": {
+      "get": {
+        "summary": "Returns informations of your company by the authentication token",
+        "operationId": "getCompanyFromToken",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Company"
+                },
+                "examples": {
+                  "Example 1": {
+                    "value": {
+                      "id": 2,
+                      "cnpj": "28457363000170",
+                      "email": "company@email.com",
+                      "phone": "+5511123456789",
+                      "url": "www.website.com",
+                      "fantasyName": "Company name",
+                      "balance": 8000,
+                      "feeIn": 0.4,
+                      "feeOut": 0.02,
+                      "safewayFeeIn": 0.01,
+                      "safewayFeeOut": 0.03,
+                      "ageRestriction": true,
+                      "isAgent": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Returns some informations about your profile, such as your company's balance, by using the authorization token sent in the headers.",
+        "tags": [
+          "Companies"
+        ]
+      },
+      "parameters": []
+    },
+    "/bank-account/{target-account}": {
+      "get": {
+        "tags": [
+          "Bank account"
+        ],
+        "summary": "Returns the details of a Safeway account given the target id.",
+        "operationId": "findTargetAccount",
+        "parameters": [
+          {
+            "name": "target-account",
+            "in": "path",
+            "description": "Id of Target Account (Get in Target Accounts)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetAccountDTO"
+                }
+              }
+            }
+          }
+        },
+        "description": "Returns the details of a Safeway account given the target id. This endpoint should be used on withdrawal using the format \"Bank Transference\".\r\nPossible values for targetAccountId are:\r\n- 001 (Banco do Brasil)\r\n- 033 (Santander)\r\n- 237 (Bradesco)\r\n\r\nBy sending a valid id, all of the informations required for a bank transference will be returned, such as Account code, Digit, Agency and SafeWay's CNPJ.\r\n",
+        "x-stoplight": {
+          "id": "t39mgwwdeb1a1"
+        }
+      },
+      "parameters": [
+        {
+          "schema": {
+            "type": "string",
+            "enum": [
+              "001",
+              "033",
+              "237"
+            ]
+          },
+          "name": "target-account",
+          "in": "path",
+          "required": true,
+          "description": "Target account's ID to detail"
+        }
+      ]
+    },
+    "/bank-account/types": {
+      "get": {
+        "tags": [
+          "Bank account"
+        ],
+        "summary": "Returns the possible types for a bank account",
+        "operationId": "getAccountTypes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EnumDTO"
+                  }
+                },
+                "examples": {
+                  "Example 1": {
+                    "value": [
+                      {
+                        "id": 1,
+                        "description": "Conta Corrente",
+                        "name": null
+                      },
+                      {
+                        "id": 2,
+                        "description": "Conta Poupança",
+                        "name": null
+                      },
+                      {
+                        "id": 3,
+                        "description": "Conta Pagamento",
+                        "name": null
+                      },
+                      {
+                        "id": 4,
+                        "description": "Conta Fácil",
+                        "name": null
+                      },
+                      {
+                        "id": 5,
+                        "description": "Conta Salário",
+                        "name": null
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "This endpoint returns the possible types for a bank account. The possible values are: <br/> <br/>\n1 - Conta Corrente (Checking account) <br/>\n2 - Conta Poupança (Savings account) <br/> \n3 - Conta Pagamento (Payment account) <br/> \n4 - Conta Fácil (Easy account) <br/> \n5 - Conta Salário (Salary account)"
+      }
+    },
+    "/webhook": {
+      "get": {
+        "summary": "Returns a paginated list of active transactions",
+        "tags": [
+          "Webhook"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "array",
+                      "x-stoplight": {
+                        "id": "bkaln1yrtmikf"
+                      },
+                      "items": {
+                        "$ref": "#/components/schemas/WebhookDTO",
+                        "x-stoplight": {
+                          "id": "1av3umtpsl4q9"
+                        }
+                      }
+                    },
+                    "pageable": {
+                      "$ref": "#/components/schemas/Pageable",
+                      "x-stoplight": {
+                        "id": "hw1oup3jqlmgd"
+                      }
+                    },
+                    "totalPages": {
+                      "type": "string",
+                      "x-stoplight": {
+                        "id": "m9f54he5ou0dn"
+                      }
+                    },
+                    "totalElements": {
+                      "type": "string",
+                      "x-stoplight": {
+                        "id": "3fwatcqa7c55d"
+                      }
+                    },
+                    "last": {
+                      "type": "boolean",
+                      "x-stoplight": {
+                        "id": "d0ztz9m2ailbm"
+                      }
+                    },
+                    "size": {
+                      "type": "number",
+                      "x-stoplight": {
+                        "id": "4cazd5aj2jew7"
+                      }
+                    },
+                    "sort": {
+                      "type": "object",
+                      "x-stoplight": {
+                        "id": "0uojrg8k3rya7"
+                      }
+                    },
+                    "numberOfElements": {
+                      "type": "number",
+                      "x-stoplight": {
+                        "id": "kmoqopg8oomum"
+                      }
+                    },
+                    "first": {
+                      "type": "boolean",
+                      "x-stoplight": {
+                        "id": "fg7hgln75dw67"
+                      }
+                    },
+                    "number": {
+                      "type": "number",
+                      "x-stoplight": {
+                        "id": "vt5uqacsbsqtt"
+                      }
+                    },
+                    "empty": {
+                      "type": "boolean",
+                      "x-stoplight": {
+                        "id": "luwn9yua8z9zn"
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "Withdrawals": {
+                    "value": {
+                      "content": [
+                        {
+                          "id": 2,
+                          "orderId": "20",
+                          "value": 1500,
+                          "currency": "BRL",
+                          "status": 2,
+                          "transactionType": 2,
+                          "attempts": 0,
+                          "success": false,
+                          "solicitedBy": {
+                            "id": "123",
+                            "username": "company-user-example"
+                          },
+                          "active": true
+                        },
+                        {
+                          "id": 4,
+                          "orderId": "28",
+                          "value": 7300,
+                          "currency": "BRL",
+                          "status": 2,
+                          "transactionType": 2,
+                          "attempts": 3,
+                          "success": false,
+                          "solicitedBy": {
+                            "id": "123",
+                            "username": "company-user-example"
+                          },
+                          "active": true
+                        }
+                      ],
+                      "pageable": {
+                        "sort": {
+                          "sorted": true,
+                          "unsorted": false,
+                          "empty": false
+                        },
+                        "offset": 0,
+                        "pageNumber": 0,
+                        "pageSize": 10,
+                        "paged": true,
+                        "unpaged": false
+                      },
+                      "totalPages": "1",
+                      "totalElements": "2",
+                      "last": true,
+                      "size": 10,
+                      "sort": {
+                        "sorted": true,
+                        "unsorted": false,
+                        "empty": false
+                      },
+                      "numberOfElements": 2,
+                      "first": true,
+                      "number": 0,
+                      "empty": false
+                    }
+                  },
+                  "Deposits": {
+                    "value": {
+                      "content": [
+                        {
+                          "id": 5,
+                          "orderId": "23",
+                          "value": 1500,
+                          "currency": "BRL",
+                          "status": 2,
+                          "transactionType": 1,
+                          "attempts": 7,
+                          "success": false,
+                          "solicitedBy": {
+                            "id": "123",
+                            "username": "company-user-example"
+                          },
+                          "active": true
+                        },
+                        {
+                          "id": 9,
+                          "orderId": "28",
+                          "value": 8000,
+                          "currency": "BRL",
+                          "status": 2,
+                          "transactionType": 1,
+                          "attempts": 2,
+                          "success": false,
+                          "solicitedBy": {
+                            "id": "123",
+                            "username": "company-user-example"
+                          },
+                          "active": true
+                        }
+                      ],
+                      "pageable": {
+                        "sort": {
+                          "sorted": true,
+                          "unsorted": false,
+                          "empty": false
+                        },
+                        "offset": 0,
+                        "pageNumber": 0,
+                        "pageSize": 10,
+                        "paged": true,
+                        "unpaged": false
+                      },
+                      "totalPages": "1",
+                      "totalElements": "2",
+                      "last": true,
+                      "size": 10,
+                      "sort": {
+                        "sorted": true,
+                        "unsorted": false,
+                        "empty": false
+                      },
+                      "numberOfElements": 2,
+                      "first": true,
+                      "number": 0,
+                      "empty": false
+                    }
+                  },
+                  "Deposits and Withdrawals": {
+                    "value": {
+                      "content": [
+                        {
+                          "id": 5,
+                          "orderId": "23",
+                          "value": 1500,
+                          "currency": "BRL",
+                          "status": 2,
+                          "transactionType": 1,
+                          "attempts": 7,
+                          "success": false,
+                          "solicitedBy": {
+                            "id": "123",
+                            "username": "company-user-example"
+                          },
+                          "active": true
+                        },
+                        {
+                          "id": 9,
+                          "orderId": "28",
+                          "value": 8000,
+                          "currency": "BRL",
+                          "status": 2,
+                          "transactionType": 1,
+                          "attempts": 2,
+                          "success": false,
+                          "solicitedBy": {
+                            "id": "123",
+                            "username": "company-user-example"
+                          },
+                          "active": true
+                        },
+                        {
+                          "id": 2,
+                          "orderId": "20",
+                          "value": 1500,
+                          "currency": "BRL",
+                          "status": 2,
+                          "transactionType": 2,
+                          "attempts": 0,
+                          "success": false,
+                          "solicitedBy": {
+                            "id": "123",
+                            "username": "company-user-example"
+                          },
+                          "active": true
+                        },
+                        {
+                          "id": 4,
+                          "orderId": "28",
+                          "value": 7300,
+                          "currency": "BRL",
+                          "status": 2,
+                          "transactionType": 2,
+                          "attempts": 3,
+                          "success": false,
+                          "solicitedBy": {
+                            "id": "123",
+                            "username": "company-user-example"
+                          },
+                          "active": true
+                        }
+                      ],
+                      "pageable": {
+                        "sort": {
+                          "sorted": true,
+                          "unsorted": false,
+                          "empty": false
+                        },
+                        "offset": 0,
+                        "pageNumber": 0,
+                        "pageSize": 10,
+                        "paged": true,
+                        "unpaged": false
+                      },
+                      "totalPages": "1",
+                      "totalElements": "4",
+                      "last": true,
+                      "size": 10,
+                      "sort": {
+                        "sorted": true,
+                        "unsorted": false,
+                        "empty": false
+                      },
+                      "numberOfElements": 4,
+                      "first": true,
+                      "number": 0,
+                      "empty": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-webhook",
+        "parameters": [
+          {
+            "schema": {
+              "type": "number",
+              "default": 0
+            },
+            "in": "query",
+            "name": "page",
+            "description": "page of the list"
+          },
+          {
+            "schema": {
+              "type": "number",
+              "default": 10
+            },
+            "in": "query",
+            "name": "linesPerPage",
+            "description": "number of items per page"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "default": "date"
+            },
+            "in": "query",
+            "name": "orderBy",
+            "description": "Order of the items"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "default": "DESC"
+            },
+            "in": "query",
+            "name": "direction",
+            "description": "Asc. or Desc."
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "dateBegin",
+            "description": "Initial date in format \"dd-mm-yyyy hh:MM\""
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "dateEnd",
+            "description": "Maximum date in format \"dd-mm-yyyy hh:MM\""
+          },
+          {
+            "schema": {
+              "type": "string",
+              "default": "1,2"
+            },
+            "in": "query",
+            "name": "transactionType",
+            "description": "1 for deposits, 2 for withdrawal, \"1,2\" for both "
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "orderId",
+            "description": "Id of the order to filter"
+          },
+          {
+            "schema": {
+              "type": "boolean"
+            },
+            "in": "query",
+            "name": "success",
+            "description": "Status to filtering"
+          }
+        ],
+        "description": "Use this to see a paginated list of all the active transactions."
+      }
+    },
+    "/webhook/resend": {
+      "post": {
+        "summary": "Resend a transaction's webhook",
+        "tags": [
+          "Webhook"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {}
+          }
+        },
+        "operationId": "resend-webhook",
+        "parameters": [
+          {
+            "schema": {
+              "type": "number"
+            },
+            "in": "query",
+            "name": "transactionType",
+            "description": "1 for deposits, 2 for withdrawal",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "orderId",
+            "description": "Id of the order that must be re-sent",
+            "required": true
+          }
+        ],
+        "description": "By using this endpoint and informing an order id and its type (whether it is a deposit or a withdrawal), the webhook for this transaction will be sent again to your endpoint, even if it has already been processed."
+      },
+      "parameters": []
+    },
+    "/extracts": {
+      "get": {
+        "summary": "List extract transactions with pagination",
+        "tags": [
+          "Extracts"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "array",
+                      "x-stoplight": {
+                        "id": "l6npzsegtv328"
+                      },
+                      "items": {
+                        "$ref": "#/components/schemas/ExtractDTO"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-extracts",
+        "x-stoplight": {
+          "id": "saoaypgb4figk"
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "number",
+              "default": 0
+            },
+            "in": "query",
+            "name": "page",
+            "description": "Number of the page"
+          },
+          {
+            "schema": {
+              "type": "number",
+              "default": 10
+            },
+            "in": "query",
+            "name": "linesPerPage",
+            "description": "Results brought per request"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "default": "date"
+            },
+            "in": "query",
+            "name": "orderBy",
+            "description": "Parameter used for ordering"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "default": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17"
+            },
+            "in": "query",
+            "name": "types",
+            "description": "Types of transaction to filter separated by a comma. To see possible values, check the [Extract](docs/resource_extract.md) resource"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "cpf",
+            "description": "Transactions of a specific user, informed by its CPF"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "dateBegin",
+            "description": "Initial date to find the transactions"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "dateEnd",
+            "description": "Date limit to find the transactions"
+          }
+        ],
+        "description": "List all the deposits and withdrawals with the given filters."
+      }
+    },
+    "/companies/balance-company": {
+      "get": {
+        "summary": "Get company balance",
+        "tags": [
+          "Companies"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "$ref": "#/components/schemas/CompanyBalanceDTO"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-companies-balance-company",
+        "x-stoplight": {
+          "id": "udfl24oz9ex4f"
+        },
+        "description": "Returns the value of the company's balance in all providers up until the given date, along with detailed balance per provider. If the date parameter is not passed, returns the company's balance in the day before.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "21/10/2024"
+            },
+            "in": "query",
+            "name": "date",
+            "description": "Maximum date desired to see the company's balance, in the format of \"dd/MM/yyyy\".\" If this is not passed, it will take the value of one day before the current date"
+          }
+        ]
+      }
+    },
+    "/deposits/reversal/{orderId}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "description": "Order id of the deposit to be refunded"
+        }
+      ],
+      "put": {
+        "summary": "Request a deposit's refund by it's order id",
+        "tags": [
+          "Deposits"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepositCompanyDTO"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "put-deposits-reversal-orderId",
+        "x-stoplight": {
+          "id": "mjm7ywy896mmg"
+        },
+        "parameters": [],
+        "description": "With this endpoint, it is possible to request the refund of a deposit that already has the status of \"Received\"."
+      }
+    },
+    "/companies/accounts-balance-topazio": {
+      "get": {
+        "summary": "Retrieve balance for Topazio transactional and owner accounts",
+        "tags": [
+          "Topazio"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accountNumberTransactional": {
+                      "type": "string",
+                      "x-stoplight": {
+                        "id": "sngtusd2ad7qe"
+                      },
+                      "description": "Number of the transactional account."
+                    },
+                    "balanceTransactionalAccount": {
+                      "type": "number",
+                      "x-stoplight": {
+                        "id": "3mc97us5feq3m"
+                      },
+                      "format": "double",
+                      "description": "Balance in the transactional account."
+                    },
+                    "accountNumberOwner": {
+                      "type": "string",
+                      "x-stoplight": {
+                        "id": "bd24oh4pzb6z4"
+                      },
+                      "description": "Number of the owner account"
+                    },
+                    "balanceOwnerAccount": {
+                      "type": "number",
+                      "x-stoplight": {
+                        "id": "ojaspjgo1n4o3"
+                      },
+                      "format": "double",
+                      "description": "Balance in the owner account."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-companies-accounts-balance-topazio",
+        "x-stoplight": {
+          "id": "278hpzhb7ztew"
+        }
+      }
+    },
+    "/manual-transfer/internal-account-topazio": {
+      "get": {
+        "summary": "List all the transferences made between Topazio accounts",
+        "tags": [
+          "Topazio"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManualTransferTopazioDTO"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-manual-transfer-topazio",
+        "x-stoplight": {
+          "id": "pvfq6nzm8rps8"
+        },
+        "description": "This endpoint returns a paginated list of all the transferences made between Topazio accounts, including to both owner and transactional accounts",
+        "parameters": [
+          {
+            "schema": {
+              "type": "number",
+              "default": 0
+            },
+            "in": "query",
+            "name": "page",
+            "description": "Page number"
+          },
+          {
+            "schema": {
+              "type": "number",
+              "default": 10
+            },
+            "in": "query",
+            "name": "linesPerPage",
+            "description": "Amount of items to return per page"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "default": "DESC",
+              "enum": [
+                "DESC",
+                "ASC"
+              ]
+            },
+            "in": "query",
+            "name": "direction",
+            "description": "Ascending or Descending"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "default": "date"
+            },
+            "in": "query",
+            "name": "orderBy",
+            "description": "Property used to order items"
+          },
+          {
+            "schema": {
+              "type": "number"
+            },
+            "in": "query",
+            "name": "extractType",
+            "description": "Type of the transactions to filter. If 0 or not informed, any type will be listed. Can be 19 (Transfer from the owner to transactional account) or 20 (Transfer from the transactional to owner account)."
+          },
+          {
+            "schema": {
+              "type": "number",
+              "enum": [
+                "1 (PROCESSING)",
+                "2 (RECEIVED)",
+                "3 (REFUNDED)",
+                "4 (MANUALLY APPROVED)",
+                "5 (REJECTED)"
+              ],
+              "example": 2
+            },
+            "in": "query",
+            "name": "status",
+            "description": "Status of the transactions. If 0 or not informed, will list any statuses."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "in": "query",
+            "name": "dateBegin",
+            "description": "Initial date to filter, in the format \"dd/MM/yyyy\""
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "dateEnd",
+            "description": "Final date to filter, in the format \"dd/MM/yyyy\""
+          }
+        ]
+      },
+      "parameters": []
+    },
+    "/manual-transfer/internal-topazio/owner": {
+      "post": {
+        "summary": "Make a new transference from the transactional to owner account",
+        "tags": [
+          "Topazio"
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopazioTransactionDTO"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "post-manual-transfer-internal-topazio-owner",
+        "x-stoplight": {
+          "id": "ux26v9w3rg1r7"
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopazioTransactionDTO"
+              }
+            }
+          }
+        },
+        "description": "Using this endpoint, it is possible to request a transfer from the transaction account to the owner account.\r\n\r\n> #### Important to know\r\n>\r\n> This endpoint only creates a transfer request. It may still be rejected or result in an error."
+      }
+    },
+    "/manual-transfer/internal-topazio/transactional": {
+      "post": {
+        "summary": "Make a new transference from the owner to transactional account",
+        "tags": [
+          "Topazio"
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopazioTransactionDTO"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "post-manual-transfer-internal-topazio-transactional",
+        "x-stoplight": {
+          "id": "ke6crpg2o8pr9"
+        },
+        "description": "Using this endpoint, it is possible to request a transfer from the owner account to the transactional account.\r\n\r\n> #### Important to know\r\n>\r\n> This endpoint only creates a transfer request. It may still be rejected or result in an error.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopazioTransactionDTO"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/provider/balances-providers": {
+      "get": {
+        "summary": "Retrieve the balances from the providers' accounts at Topazio",
+        "tags": [
+          "Topazio"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BalancesProviders"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-provider-balances-providers",
+        "x-stoplight": {
+          "id": "fm0kz9g8d649o"
+        }
+      }
+    },
+    "/manual-transfer/{id}": {
+      "parameters": [
+        {
+          "schema": {
+            "type": "number"
+          },
+          "name": "id",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "get": {
+        "summary": "Details a transaction made between the owner account and the transaction account.",
+        "tags": [
+          "Topazio"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManualTransferTopazioDTO"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-manual-transfer-id",
+        "x-stoplight": {
+          "id": "9oq4c5959z9n6"
+        },
+        "parameters": []
+      }
+    },
+    "/deposits/partial-reversal/{orderId}": {
+      "put": {
+        "summary": "Partially refund a deposit",
+        "tags": [
+          "Deposits"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepositRefundDTO"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-deposits-partial-reversal-:idOrOrderId",
+        "x-stoplight": {
+          "id": "2vbr0vbi2s944"
+        },
+        "description": "There are two ways to create a partial refund for a deposit:\r\n\r\n1. Through Safeway's panel;\r\n2. Through the API (as described below).\r\n\r\nTo create a partial refund via the API, the following rules must be observed:\r\n\r\n- It is only possible to refund deposits that have one of the following statuses:\r\n    - **Received**: The deposit was paid;\r\n    - **Requested refund**: A refund was already requested for that deposit but the total requested didn't exceed the original value;\r\n    - **Partial Refunded**: One or more refunds were processed for that deposit, but the total refunded didn't exceed the original value;\r\n- There is a limit of time to request a partial or total refund. If there are any doubts, contact the support\r\n\r\n> It is possible to get every refund for a deposit by using the [Detail Deposit by Id endpoint.](SafeWay.json/paths/~1deposits~1{id}/get)",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "orderId"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "x-stoplight": {
+                      "id": "v6v49r1ebppkn"
+                    },
+                    "description": "Value to return. Must not be greater than the deposit value.",
+                    "format": "double",
+                    "minimum": 1
+                  },
+                  "orderId": {
+                    "type": "string",
+                    "x-stoplight": {
+                      "id": "h4cxs6w07h0dd"
+                    },
+                    "description": "ID for the refund"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "schema": {
+            "type": "string"
+          },
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "description": "OrderId of the deposit to return"
+        }
+      ]
+    },
+    "/deposits/credit-card/checkouts": {
+      "post": {
+        "tags": [
+          "Credit Card"
+        ],
+        "summary": "Creates a credit card checkout",
+        "description": "Creates a checkout for the SafeWay-Hosted Payment Page (Non-Transparent Checkout). Send the returned `checkoutUrl` to the customer to submit the payment. The link is valid for 30 minutes by default, configurable per company.",
+        "operationId": "createCreditCardCheckout",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreditCardCheckoutCreate"
+              },
+              "example": {
+                "value": 150.0,
+                "orderId": "ORDER-123",
+                "absorbFee": true,
+                "currency": "BRL",
+                "saveCard": true,
+                "customer": {
+                  "name": "João da Silva",
+                  "documentNumber": "12345678909",
+                  "email": "joao@email.com",
+                  "phone": "11999998888"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditCardCheckoutCreateResponse"
+                },
+                "example": {
+                  "id": 4821,
+                  "orderId": "ORDER-123",
+                  "checkoutHash": "Kq5R4HROM37XX1HKC91qls9Hv2BJZTOLl8ugwZztHN3KdH1A8FnMnWPqLk6HtLUDMeAdInze5axCodbSxFTp9bsx58WCDMUI_hX3_coXC-T2jm7JlIX6GvDUUywnCLGxUDIFE2xQROM0UK3srI-2o2FkVeD7oNSpxzh95bk6Zvr88HwF_0h6QrQ5lLecy5NYCNW6tBa_wIchDMCJjBZCTyyOkzE-NOsEm3GUAOaIVt_PmyLI3XUGxHY_FAkbwv9_vXvs_iKhWk7pYb_NurDoMhDOyOC5rUgsRgx6D-VhmdiOVEUGlVk",
+                  "checkoutUrl": "https://safeway-tests.web.app/deposits/credit-card/checkouts/Kq5R4HROM37XX1HKC91qls9Hv2BJZTOLl8ugwZztHN3KdH1A8FnMnWPqLk6HtLUDMeAdInze5axCodbSxFTp9bsx58WCDMUI_hX3_coXC-T2jm7JlIX6GvDUUywnCLGxUDIFE2xQROM0UK3srI-2o2FkVeD7oNSpxzh95bk6Zvr88HwF_0h6QrQ5lLecy5NYCNW6tBa_wIchDMCJjBZCTyyOkzE-NOsEm3GUAOaIVt_PmyLI3XUGxHY_FAkbwv9_vXvs_iKhWk7pYb_NurDoMhDOyOC5rUgsRgx6D-VhmdiOVEUGlVk",
+                  "checkoutValue": 15000,
+                  "checkoutValueMask": "150,00",
+                  "absorbFee": true,
+                  "saveCard": true,
+                  "checkoutExpirationDate": 1781891318094,
+                  "checkoutExpirationDateMask": "19/06/2026 14:48:38",
+                  "checkoutCreationDate": 1781889518062,
+                  "checkoutCreationDateMask": "19/06/2026 14:18:38"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deposits/credit-card/tokenization": {
+      "get": {
+        "tags": [
+          "Credit Card"
+        ],
+        "summary": "Returns the card tokenization data",
+        "description": "Returns the tokenization data required by the SafeWay SDK to tokenize the card, in the Self-Hosted Payment Page (Transparent Checkout) flow.",
+        "operationId": "getCreditCardTokenization",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tokenization"
+                },
+                "examples": {
+                  "code 15": {
+                    "summary": "Code 15",
+                    "value": {
+                      "code": 15,
+                      "transactionalToken": null,
+                      "baseUrl": null,
+                      "publicKeyId": "d3f8a1c09b2e4f6a8c1d7e5b2a9f0c34",
+                      "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0vx7agoebGcQSuuP\niLJXZptN9nndrQmbXEps2aiAFdmF26HZ7YTm0g0KKvVbXFhJ4ZH9z0fh0M3\nkBdvBHkXJdR6DZ9hQx6e2pQ4VqGj8m5nT0sV1cW9bX2fY3aZ4bC5dE6fG7h\nH8iI9jJ0kK1lL2mM3nN4oO5pP6qQ7rR8sS9tT0uU1vV2wW3xX4yY5zZ6QAB\n-----END PUBLIC KEY-----",
+                      "createdAt": 1749744000000,
+                      "expiresAt": 1749747600000
+                    }
+                  },
+                  "code 16": {
+                    "summary": "Code 16",
+                    "value": {
+                      "code": 16,
+                      "transactionalToken": "9f3b1c2a8d7e4f60a1b2c3d4e5f60718",
+                      "baseUrl": "https://tokenization.api-provider.com/v2/tokenize-card",
+                      "publicKeyId": null,
+                      "publicKey": null,
+                      "createdAt": null,
+                      "expiresAt": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deposits/credit-card": {
+      "post": {
+        "tags": [
+          "Credit Card"
+        ],
+        "summary": "Inserts a tokenized credit card deposit",
+        "description": "Creates a credit card deposit from a tokenized card. This is the back-end step of the Self-Hosted Payment Page (Transparent Checkout) flow.",
+        "operationId": "insertTokenizedCreditCardDeposit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreditCardDepositTokenizedInsert"
+              },
+              "examples": {
+                "newCard": {
+                  "summary": "New card (creditCard + hash + customer)",
+                  "value": {
+                    "value": 150.0,
+                    "currency": "BRL",
+                    "installments": 3,
+                    "softDescriptor": "MYSTORE",
+                    "orderId": "ORDER-123",
+                    "customer": {
+                      "name": "João da Silva",
+                      "documentNumber": "12345678909",
+                      "email": "joao@email.com",
+                      "phone": "11999998888"
+                    },
+                    "creditCard": {
+                      "holderName": "JOAO DA SILVA",
+                      "holderDocumentNumber": "12345678909",
+                      "holderEmail": "joao@email.com",
+                      "holderPhone": {
+                        "countryCode": "55",
+                        "areaCode": "11",
+                        "localNumber": "999998888"
+                      },
+                      "billingAddress": {
+                        "country": "BR",
+                        "state": "SP",
+                        "city": "São Paulo",
+                        "neighborhood": "Centro",
+                        "street": "Rua Exemplo",
+                        "number": "100",
+                        "complement": "Apto 12",
+                        "zipcode": "01001000"
+                      },
+                      "hash": "8629BBEC42DA47E39FE4378749A3DC71",
+                      "saveCard": true
+                    },
+                    "absorbFee": true
+                  }
+                },
+                "savedCard": {
+                  "summary": "Saved card (creditCardId)",
+                  "value": {
+                    "value": 150.0,
+                    "currency": "BRL",
+                    "installments": 1,
+                    "orderId": "ORDER-124",
+                    "creditCardId": 778,
+                    "creditCardHolderDocumentNumber": "12345678909",
+                    "absorbFee": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditCardDeposit"
+                },
+                "example": {
+                  "id": 4821,
+                  "date": 1781889519412,
+                  "dateMask": "19/06/2026 14:18",
+                  "value": 150.0,
+                  "valueMask": "150,00",
+                  "formatCode": 4,
+                  "format": "CREDIT_CARD",
+                  "customer": {
+                    "id": 99,
+                    "registry": "12345678909",
+                    "email": "joao@email.com",
+                    "phone": "11999998888",
+                    "name": "João da Silva"
+                  },
+                  "complianceStatus": null,
+                  "complianceStatusDescription": null,
+                  "installments": 3,
+                  "creditCardId": 778
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deposits/{depositId}/sandbox/credit-card/status/{simulateStatus}": {
+      "post": {
+        "tags": [
+          "Credit Card"
+        ],
+        "summary": "Triggers an asynchronous event on a sandbox deposit",
+        "description": "**Sandbox only.** Triggers, on demand, an asynchronous event a deposit can go through in production (late approval, all installments paid, late cancellation, late rejection, or chargeback), so you can test these asynchronous flows and the webhook notifications they trigger. Each event requires the deposit to be in a specific starting status, otherwise the request is rejected.\n\nSee the [Sandbox](docs/resource-creditCardDeposits.md#simulating-payments-in-the-sandbox-environment) section.",
+        "operationId": "updateSandboxCreditCardDepositStatus",
+        "servers": [
+          {
+            "url": "https://test.thesafeway.com.br:9773",
+            "description": "Sandbox"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "depositId",
+            "in": "path",
+            "required": true,
+            "description": "Deposit ID, returned when the credit card deposit is created.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "simulateStatus",
+            "in": "path",
+            "required": true,
+            "description": "Code of the event to simulate: `10` late approval (requires `PROCESSING`), `2` all installments paid (requires `APPROVED`), `3` late cancellation (requires `PROCESSING`), `5` late rejection (requires `PROCESSING`), `4` chargeback (requires `APPROVED` or `RECEIVED`).",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                2,
+                3,
+                4,
+                5,
+                10
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        }
+      }
+    },
+    "/deposits/{id}/credit-card-deposits": {
+      "get": {
+        "tags": [
+          "Credit Card"
+        ],
+        "summary": "Returns a credit card deposit by the deposit ID",
+        "description": "Returns a credit card deposit's details.",
+        "operationId": "findCreditCardDepositByDepositId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Deposit ID, returned in the response when the credit card deposit is created.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditCardDepositDetails"
+                },
+                "example": {
+                  "id": 4821,
+                  "depositId": 9542,
+                  "status": "Approved",
+                  "provider": "API_PROVIDER",
+                  "providerTransactionId": "12345",
+                  "payer": {
+                    "registry": "12345678909",
+                    "name": "João da Silva"
+                  },
+                  "createdDate": 1781889519412,
+                  "createdDateMask": "19/06/2026 14:18",
+                  "statusDescription": null,
+                  "checkoutValue": null,
+                  "checkoutValueMask": null,
+                  "paymentValue": 15000,
+                  "paymentValueMask": 150.0,
+                  "numberOfInstallments": 3,
+                  "orderId": "ORDER-123",
+                  "installments": [
+                    {
+                      "number": 1,
+                      "status": "Paid",
+                      "estimatedPaymentDate": 1783652400000,
+                      "estimatedPaymentDateMask": "10/07/2026",
+                      "paymentDate": 1783652400000,
+                      "paymentDateMask": "10/07/2026",
+                      "value": 5000,
+                      "valueMask": 50.0
+                    },
+                    {
+                      "number": 2,
+                      "status": "Pending",
+                      "estimatedPaymentDate": 1786330800000,
+                      "estimatedPaymentDateMask": "10/08/2026",
+                      "paymentDate": null,
+                      "paymentDateMask": null,
+                      "value": 5000,
+                      "valueMask": 50.0
+                    },
+                    {
+                      "number": 3,
+                      "status": "Pending",
+                      "estimatedPaymentDate": 1788836400000,
+                      "estimatedPaymentDateMask": "08/09/2026",
+                      "paymentDate": null,
+                      "paymentDateMask": null,
+                      "value": 5000,
+                      "valueMask": 50.0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customers/credit-cards": {
+      "get": {
+        "tags": [
+          "Credit Card"
+        ],
+        "summary": "Lists the customer's saved cards",
+        "description": "Returns the customer's saved credit cards. Archived cards are not listed.",
+        "operationId": "findCreditCardsByCustomerId",
+        "parameters": [
+          {
+            "name": "registry",
+            "in": "query",
+            "required": true,
+            "description": "Customer's CPF/CNPJ.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CreditCard"
+                  }
+                },
+                "example": [
+                  {
+                    "id": 778,
+                    "holder": {
+                      "documentNumber": "12345678909",
+                      "name": "JOAO DA SILVA",
+                      "email": "joao@email.com",
+                      "phone": {
+                        "countryCode": "55",
+                        "areaCode": "11",
+                        "localNumber": "999998888"
+                      }
+                    },
+                    "expirationMonth": "08",
+                    "expirationYear": "2029",
+                    "firstSixDigits": "548744",
+                    "lastFourDigits": "8889",
+                    "billingAddress": {
+                      "zipCode": "01001000",
+                      "state": "SP",
+                      "city": "São Paulo",
+                      "neighborhood": "Centro",
+                      "street": "Rua Exemplo",
+                      "number": "100",
+                      "complement": "Apto 12"
+                    },
+                    "createdAt": 1781889519406,
+                    "updatedAt": 1781889519406
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customers/credit-cards/{id}": {
+      "delete": {
+        "tags": [
+          "Credit Card"
+        ],
+        "summary": "Archives a saved card",
+        "description": "Archives a customer's saved card. An archived card no longer appears in the customer's card list and cannot be used in transactions.",
+        "operationId": "archiveCreditCard",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Credit card ID.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SettingsDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "maximum": 7,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "title": "SettingsDTO"
+      },
+      "BankAccountDTO": {
+        "type": "object",
+        "title": "BankAccountDTO",
+        "required": [
+          "bankCode",
+          "agency",
+          "accountCode",
+          "digit",
+          "type"
+        ],
+        "properties": {
+          "bankCode": {
+            "type": "string",
+            "description": "Code or ISPB of the customer's bank account. Ex: Itaú = 341 (code) OR 60701190 (ISPB). \n\nFor a list of bank codes and ISPBs, use the \"[List bank codes](reference/SafeWay.json/paths/~1withdrawals~1bankCodes/get)\" resource "
+          },
+          "agency": {
+            "type": "string",
+            "description": "Agency code. (Between 4 and 5 characters)"
+          },
+          "accountCode": {
+            "type": "string",
+            "description": "Code account or account number. \n(between 4 and 10 characters)\n"
+          },
+          "digit": {
+            "type": "string",
+            "description": "Digit of issuer account code. (1 character)"
+          },
+          "type": {
+            "type": "number",
+            "description": "Number of Bank Account Type, for consult the types use Get Bank Account Types"
+          },
+          "receiverCpfCnpj": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "4tdfop9rvm5r1"
+            },
+            "description": "Attribute referring to the receiver's document.\r\nIf not specified, it will be filled with the payer's cpf."
+          }
+        }
+      },
+      "BankAccountDTO-(Deposit)": {
+        "type": "object",
+        "x-stoplight": {
+          "id": "7e6d9be4a25d3"
+        },
+        "description": "Bank details of who will make the deposit (issuer). Required only if the deposit format is transference.",
+        "properties": {
+          "bankCode": {
+            "type": "string",
+            "description": "Code of issuer bank, example: Itaú = 341. Consult bank-account/types for the possible codes."
+          },
+          "agency": {
+            "type": "string",
+            "description": "Agency code. (Between 4 and 5 characters)"
+          },
+          "accountCode": {
+            "type": "string",
+            "description": "Code account or account number. \n(Between 4 and 10 characters)"
+          },
+          "digit": {
+            "type": "string",
+            "description": "Digit of issuer account code. (1 character)"
+          },
+          "type": {
+            "type": "number",
+            "description": "Number of Bank Account Type (1: Checking; 2: Savings)"
+          }
+        },
+        "required": [
+          "bankCode",
+          "agency",
+          "accountCode",
+          "digit",
+          "type"
+        ],
+        "title": "BankAccountDTO - Deposit"
+      },
+      "Auth": {
+        "type": "object",
+        "title": "Auth",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Auth identifier."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "COMPANY",
+              "COMMON",
+              "ADMIN"
+            ],
+            "description": "User's role."
+          },
+          "username": {
+            "type": "string",
+            "description": "Username"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE",
+              "BLOCKED",
+              "CANCELED"
+            ],
+            "description": "Status"
+          },
+          "lastLogin": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last login date."
+          },
+          "statusDescription": {
+            "type": "string"
+          },
+          "statusCod": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "clientId": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "9q4p51nwmfdw3"
+            }
+          }
+        },
+        "description": "Object that describes the auth object of the user, like the role and the status.",
+        "x-examples": {
+          "Example 1": {
+            "id": 12,
+            "role": "COMMON",
+            "username": "string",
+            "status": "ACTIVE",
+            "lastLogin": "2019-08-24T14:15:22Z",
+            "statusDescription": "Ativo",
+            "statusCod": 1,
+            "clientId": "string"
+          }
+        }
+      },
+      "BankAccount": {
+        "type": "object",
+        "description": "Bank details",
+        "title": "BankAccount",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Identifier"
+          },
+          "bankCode": {
+            "type": "string",
+            "enum": [
+              "BANCOBRASIL",
+              "BRADESCO",
+              "ITAU",
+              "SANTANDER",
+              "INTER",
+              "NUBANK",
+              "C6",
+              "ORIGINAL",
+              "PICPAY",
+              "ABNAMRO",
+              "B3",
+              "BANCOCENTRAL",
+              "BANCONORDESTE",
+              "BCV",
+              "BNDES",
+              "BRASILIA",
+              "BTG",
+              "CAIXAECONOMICA",
+              "CARREFOUR",
+              "CITIBANK",
+              "CREFISA",
+              "DAYCOVAL",
+              "DEUTSCHEBANK",
+              "EASYNVEST",
+              "GENIAL",
+              "GOLDMANSACHS",
+              "HIPERCARD",
+              "HSBCINVESTIMENTOS",
+              "ITAUHOLDING",
+              "JOHNDEERE",
+              "JPMORGAN",
+              "MERCADOPAGO",
+              "MERCANTIL",
+              "MERRILLLYNCH",
+              "MORGANSTANLEY",
+              "NOVOBANCOCONTINENTAL",
+              "PAGSEGURO",
+              "PAN",
+              "SAFRA",
+              "SICREDI",
+              "SOFISA",
+              "STONE",
+              "VOTORANTIM",
+              "XP"
+            ],
+            "description": "Code of issuer bank, example: Itaú = 341. For consulting the bank codes use Bank Codes Method \n"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "CHECKING",
+              "SAVINGS"
+            ],
+            "description": "Number of Bank Account Type, for consult the types use Get Bank Account Types (enum)"
+          },
+          "agency": {
+            "type": "string",
+            "description": "Agency code. (Between 4 and 5 characters)"
+          },
+          "accountCode": {
+            "type": "string",
+            "description": "Code account or account number. \n(between 4 and 10 characters)"
+          },
+          "digit": {
+            "type": "string",
+            "description": "Digit of issuer account code. (1 character)"
+          },
+          "typeDescription": {
+            "type": "string",
+            "description": "Type (Description)"
+          },
+          "registry": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "euaqfm5hygqbw"
+            }
+          },
+          "associateId": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "5dny8b1p88cqz"
+            }
+          }
+        }
+      },
+      "Customer": {
+        "type": "object",
+        "title": "Customer",
+        "description": "Object containing the customer's information.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Customer identifier."
+          },
+          "registry": {
+            "type": "string",
+            "description": "Customer's CPF."
+          },
+          "email": {
+            "type": "string",
+            "description": "Customer's email."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Customer's phone. May be null."
+          },
+          "name": {
+            "type": "string",
+            "description": "Customer's name."
+          },
+          "balance": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Customer's current balance"
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "description": "Customer's date of birth. May be null"
+          },
+          "cep": {
+            "type": "string",
+            "description": "Customer's CEP (Brazilian ZIP Code). May be null."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "If the customer is either a testing customer or not."
+          },
+          "auth": {
+            "$ref": "#/components/schemas/Auth"
+          },
+          "bankAccount": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BankAccount"
+            },
+            "writeOnly": true
+          },
+          "balanceMask": {
+            "type": "string",
+            "description": "Balance value formatted as \"*12.345,67*\""
+          }
+        }
+      },
+      "TransferBatch": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "batchId": {
+            "type": "string"
+          },
+          "expiresIn": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "FINISHED"
+            ]
+          },
+          "paymentInfo": {
+            "type": "string"
+          }
+        },
+        "title": "TransferBatch"
+      },
+      "Withdrawal": {
+        "type": "object",
+        "title": "Withdrawal",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Withdrawal Identifier",
+            "x-faker": "number"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Withdrawal value."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PROCESSING",
+              "COMPLETED",
+              "CANCELED",
+              "PENDING",
+              "REJECTED",
+              "REFUNDED",
+              "PENDING_DOCUMENT",
+              "PENDING_INCOME"
+            ],
+            "description": "Withdrawal Status (Enum). "
+          },
+          "date": {
+            "type": "string",
+            "description": "Date of Withdrawal creation"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "BRL"
+            ],
+            "description": "Currency, example: “BRL”."
+          },
+          "externalId": {
+            "type": "string",
+            "description": "External Id"
+          },
+          "statusDescription": {
+            "type": "string",
+            "description": "Status description (Processing, Received, Canceled, Refunded)."
+          },
+          "transferType": {
+            "type": "string",
+            "enum": [
+              "CPF",
+              "BANK_ACCOUNT",
+              "MAIL",
+              "PHONE",
+              "RANDOM"
+            ],
+            "description": "Transfer type (1: CPF; 2: Bank account; 3: E-mail; 4: Phone; 5: Others)"
+          },
+          "destinationBankCode": {
+            "type": "string",
+            "description": "Bank code of the destination account"
+          },
+          "pixKey": {
+            "type": "string",
+            "description": "Pix-key if transferType is different than 2"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/Customer"
+          },
+          "bankAccount": {
+            "$ref": "#/components/schemas/BankAccount"
+          },
+          "transferBatch": {
+            "$ref": "#/components/schemas/TransferBatch"
+          },
+          "complianceStatus": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "ATTENTION",
+              "REJECTED",
+              "REJECTED_MINOR",
+              "ERROR"
+            ],
+            "description": "Status in the compliance module (enum)"
+          },
+          "orderId": {
+            "type": "string",
+            "description": "Order Id in your system."
+          },
+          "dateMask": {
+            "type": "string",
+            "description": "Formatted date"
+          },
+          "companyName": {
+            "type": "string",
+            "description": "Name of the company"
+          },
+          "valueMask": {
+            "type": "string",
+            "description": "Formatted value"
+          },
+          "complianceStatusDescription": {
+            "type": "string",
+            "description": "Status in the compliance module (description)"
+          },
+          "statusEnumDescription": {
+            "type": "string",
+            "description": "Status (enum)"
+          }
+        }
+      },
+      "WithdrawalInsertDTO": {
+        "type": "object",
+        "title": "WithdrawalInsertDTO",
+        "description": "DTO for creating a Withdrawal",
+        "required": [
+          "playerCode",
+          "cpf",
+          "email",
+          "value",
+          "currency",
+          "orderId",
+          "registeredBankAccount"
+        ],
+        "properties": {
+          "playerCode": {
+            "type": "string",
+            "description": "Player's code in your system"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of issuer. (Between 3 and 100 characters)"
+          },
+          "cpf": {
+            "type": "string",
+            "description": "CPF of issuer (Valid Brazilian ID number)"
+          },
+          "email": {
+            "type": "string",
+            "description": "Email of issuer. (Valid email)"
+          },
+          "transferKeyType": {
+            "x-stoplight": {
+              "id": "8j5shbw3nqqgd"
+            },
+            "type": "integer",
+            "description": "Type of the transference. For a Pix transaction, it can be: 1 (CPF), 3 (EMAIL), 4 (PHONE NUMBER) or 5 (RANDOM KEY).\r\n\r\nFor a bank account transaction, it's value must be either 2, 0 or null."
+          },
+          "pixKey": {
+            "type": "string",
+            "description": "The Pix key of the user's account. Must be informed when the transfer type is not a bank account transference.\r\n\r\n*If the \"transferKeyType\" is equal to 1 (CPF), the value of this attribute will be set to the \"cpf\" field."
+          },
+          "value": {
+            "maximum": 25000,
+            "minimum": 1,
+            "type": "number",
+            "format": "double",
+            "description": "Withdrawal value."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency, example: “BRL”."
+          },
+          "orderId": {
+            "type": "string",
+            "description": "Order Id in your system."
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date of issuer. If your system does not contain this information, it may be null."
+          },
+          "cep": {
+            "type": "string",
+            "description": "CEP (Brazilian ZIP Code) of issuer. If your system does not contain this information, it may be null."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone number of issuer. If your system does not contain this information, it may be null."
+          },
+          "registeredBankAccount": {
+            "$ref": "#/components/schemas/RegisteredBankAccountWithdrawal"
+          },
+          "bankAccount": {
+            "$ref": "#/components/schemas/BankAccountDTO"
+          }
+        }
+      },
+      "DepositInsertDTO": {
+        "type": "object",
+        "title": "DepositInsertDTO",
+        "required": [
+          "playerCode",
+          "name",
+          "cpf",
+          "email",
+          "value",
+          "format",
+          "orderId"
+        ],
+        "properties": {
+          "playerCode": {
+            "type": "string",
+            "description": "Player code in your system."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of issuer. (Between 3 and 100 characters)"
+          },
+          "cpf": {
+            "type": "string",
+            "description": "CPF of issuer (Valid Brazilian ID number)"
+          },
+          "email": {
+            "type": "string",
+            "description": "Email of issuer (Valid email)."
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date of issuer. If your system does not contain this information, it may be null."
+          },
+          "cep": {
+            "type": "string",
+            "description": "CEP (Brazilian ZIP Code) of issuer. If your system does not contain this information, it may be null."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone number of issuer. If your system does not contain this information, it may be null."
+          },
+          "value": {
+            "maximum": 50000,
+            "minimum": 1,
+            "type": "number",
+            "format": "double",
+            "description": "Value of deposit."
+          },
+          "format": {
+            "type": "number",
+            "description": "Type of the deposit format. Possible values are:\n\n1: Bank transference;  \n2: Billet; \n3: PIX"
+          },
+          "targetAccount": {
+            "type": "string",
+            "description": "Account that will receive the deposit. Required only if the deposit format is transference."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency, example: “BRL”.",
+            "example": "BRL"
+          },
+          "orderId": {
+            "type": "string",
+            "description": "Order Id in your system."
+          },
+          "redirectUrl": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "499lqvcg80pz7"
+            },
+            "description": "If given a URL, the user will be redirected to it after the checkout step."
+          },
+          "registeredBankAccount": {
+            "$ref": "#/components/schemas/RegisteredBankAccountDeposits"
+          }
+        }
+      },
+      "CheckoutErrorDTO": {
+        "type": "object",
+        "description": "Object containing the transaction's basic informations and errors, if there was any. The error message in this object will be in portuguese.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Customer's name"
+          },
+          "value": {
+            "type": "number",
+            "format": "double",
+            "description": "Value of the requested deposit."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "TRANSFERENCE",
+              "BILLET",
+              "PIX"
+            ],
+            "description": "Deposit format (Enum."
+          },
+          "error": {
+            "type": "string",
+            "description": "Error description"
+          },
+          "formatCod": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "valueMask": {
+            "type": "string",
+            "description": "Formatted value."
+          },
+          "formatDescription": {
+            "type": "string",
+            "description": "Deposit format (description)"
+          }
+        },
+        "title": "CheckoutErrorDTO"
+      },
+      "CustomerDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "User Identifier"
+          },
+          "registry": {
+            "type": "string",
+            "description": "CPF of issuer."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email of issuer."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone of Issuer."
+          },
+          "name": {
+            "maxLength": 2147483647,
+            "minLength": 3,
+            "type": "string",
+            "description": "Name of issuer."
+          }
+        },
+        "title": "CustomerDTO"
+      },
+      "ResponseDepositInsertDTO": {
+        "type": "object",
+        "title": "ResponseDepositInsertDTO",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "Deposit Identifier"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date of Create Deposit Intention"
+          },
+          "value": {
+            "type": "number",
+            "format": "double",
+            "description": "Deposit value."
+          },
+          "format": {
+            "type": "string",
+            "description": "Description of deposit format"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/CustomerDTO"
+          },
+          "referenceCode": {
+            "type": "string",
+            "description": "Reference code of the deposit."
+          },
+          "targetAccountDTO": {
+            "$ref": "#/components/schemas/TargetAccountDTO"
+          },
+          "paymentText": {
+            "type": "string",
+            "description": "Code used to pay the deposit and to generate a QR Code for scanning in a bank."
+          },
+          "displayLink": {
+            "type": "string",
+            "description": "URL to see better the ways to pay, in billet case a link to a pdf is returned, in PIX case a link to our platform that shows the QR Code, expiration time and others is returned."
+          },
+          "complianceStatus": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "ATTENTION",
+              "REJECTED",
+              "REJECTED_MINOR",
+              "ERROR"
+            ],
+            "description": "Status in the compliance (Enum)."
+          },
+          "error": {
+            "$ref": "#/components/schemas/CheckoutErrorDTO"
+          },
+          "description": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "9jqzgd6r068sy"
+            },
+            "description": "If there we any error in the transaction, this field will describe it in english."
+          },
+          "dateMask": {
+            "type": "string",
+            "description": "Formatted date"
+          },
+          "valueMask": {
+            "type": "string",
+            "description": "Formatted value"
+          },
+          "complianceStatusDescription": {
+            "type": "string",
+            "description": "Description of the compliance status."
+          },
+          "formatCode": {
+            "type": "number"
+          }
+        }
+      },
+      "TargetAccountDTO": {
+        "type": "object",
+        "title": "TargetAccountDTO",
+        "properties": {
+          "bankCode": {
+            "type": "string",
+            "description": "Target bank code, example: Itaú = 341. For consulting the bank codes use Bank Codes Method \n"
+          },
+          "agency": {
+            "type": "string",
+            "description": "Agency code."
+          },
+          "accountCode": {
+            "type": "string",
+            "description": "Code account or account number."
+          },
+          "digit": {
+            "type": "string",
+            "description": "Digit of target account code."
+          },
+          "company": {
+            "type": "string",
+            "description": "Company name of target account."
+          },
+          "cnpj": {
+            "type": "string",
+            "description": "Company register in Brazil."
+          },
+          "bankCodeEnum": {
+            "type": "string",
+            "enum": [
+              "BANCOBRASIL",
+              "BRADESCO",
+              "SANTANDER",
+              "INTER",
+              "TRANSFEERA"
+            ],
+            "description": "Bank name, Ex: \"BANCOBRASIL\""
+          }
+        }
+      },
+      "WithdrawalCompanyDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "valueTotal": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "status": {
+            "type": "string"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/Customer"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fee": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "companyName": {
+            "type": "string"
+          },
+          "bankAccount": {
+            "$ref": "#/components/schemas/BankAccount"
+          },
+          "statusDescription": {
+            "type": "string"
+          },
+          "receipt": {
+            "type": "string"
+          },
+          "bankReceipt": {
+            "type": "string"
+          },
+          "totalWithdrawalValue": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "externalId": {
+            "type": "string"
+          },
+          "complianceStatus": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "ATTENTION",
+              "REJECTED",
+              "REJECTED_MINOR",
+              "ERROR"
+            ]
+          },
+          "dateMask": {
+            "type": "string"
+          },
+          "valueMask": {
+            "type": "string"
+          },
+          "complianceStatusDescription": {
+            "type": "string"
+          },
+          "feeMask": {
+            "type": "string"
+          },
+          "customerName": {
+            "type": "string"
+          },
+          "valueTotalMask": {
+            "type": "string"
+          },
+          "totalWithdrawalValueMask": {
+            "type": "string"
+          },
+          "customerRegistry": {
+            "type": "string"
+          }
+        }
+      },
+      "EnumDTO": {
+        "type": "object",
+        "title": "EnumDTO",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "EnumDTOString": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "title": "EnumDTOString"
+      },
+      "Deposit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Deposit Identifier"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Value."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PROCESSING",
+              "RECEIVED",
+              "CANCELED",
+              "REFUNDED",
+              "REJECTED"
+            ],
+            "description": "Deposit Status. (Processing, Received, Canceled, Refunded)."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "TRANSFERENCE",
+              "BILLET",
+              "PIX"
+            ],
+            "description": "Number of deposit format, for consult the formats use Deposit Format Method "
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date of Create Deposit Intention."
+          },
+          "targetAccount": {
+            "type": "string",
+            "enum": [
+              "BANCOBRASIL",
+              "BRADESCO",
+              "SANTANDER",
+              "INTER",
+              "TRANSFEERA"
+            ],
+            "description": "Account that will receive the deposit."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "BRL"
+            ],
+            "description": "Currency, example: “BRL”."
+          },
+          "customer": {
+            "$ref": "#/components/schemas/Customer"
+          },
+          "bankAccount": {
+            "$ref": "#/components/schemas/BankAccount"
+          },
+          "complianceStatus": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "ATTENTION",
+              "REJECTED",
+              "REJECTED_MINOR",
+              "ERROR"
+            ],
+            "description": "Status in the compliance module."
+          },
+          "orderId": {
+            "type": "string",
+            "description": "Order Id in your system."
+          },
+          "companyIsAgent": {
+            "type": "boolean",
+            "description": "If the company that requested is either an agent or not."
+          },
+          "dateMask": {
+            "type": "string",
+            "description": "Formatted date."
+          },
+          "companyName": {
+            "type": "string",
+            "description": "Company name."
+          },
+          "valueMask": {
+            "type": "string",
+            "description": "Formatted value."
+          },
+          "complianceStatusDescription": {
+            "type": "string",
+            "description": "Description of the status in the compliance module."
+          }
+        },
+        "title": "Deposit",
+        "x-internal": false
+      },
+      "DepositCompanyDTO": {
+        "type": "object",
+        "title": "DepositCompanyDTO",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Deposit identifier"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Deposit amount in Long format. To get the value in Reais, divide this number by 100."
+          },
+          "format": {
+            "type": "string",
+            "description": "Format of the transaction. See more in [Deposits formats resource](reference/SafeWay.json/paths/~1deposits~1formats/get)."
+          },
+          "status": {
+            "type": "string",
+            "description": "Status of the deposit. See the possible values in [Deposits statuses resource](reference/SafeWay.json/paths/~1deposits~1statuses/get)."
+          },
+          "customer": {
+            "$ref": "#/components/schemas/Customer"
+          },
+          "orderId": {
+            "type": "string",
+            "description": "The deposit's ID in your system, informed in the deposit insertion."
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "companyName": {
+            "type": "string",
+            "description": "Your company name"
+          },
+          "bankAccount": {
+            "$ref": "#/components/schemas/BankAccount"
+          },
+          "dateMask": {
+            "type": "string",
+            "description": "Date formatted in *dd/mm/yyyy hh:mm:ss*"
+          },
+          "valueMask": {
+            "type": "string",
+            "description": "Amount of the deposit formatted as \"0,00\""
+          },
+          "complianceStatusDescription": {
+            "type": "string",
+            "description": "Status of the transaction in our compliance module"
+          },
+          "customerName": {
+            "type": "string",
+            "description": "Customer's name (same as *customer.name*)"
+          },
+          "customerRegistry": {
+            "type": "string",
+            "description": "Customer's CPF (same as *customer.registry*)"
+          },
+          "payer": {
+            "$ref": "#/components/schemas/Payer"
+          },
+          "partialRefunds": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "t1i2b6t7a5tg8"
+            },
+            "items": {
+              "$ref": "#/components/schemas/PartialRefund"
+            }
+          }
+        }
+      },
+      "Pageable": {
+        "title": "Pageable",
+        "x-stoplight": {
+          "id": "gpzoygiu8laey"
+        },
+        "type": "object",
+        "properties": {
+          "sort": {
+            "type": "object",
+            "x-stoplight": {
+              "id": "hxnpodq5fblpt"
+            },
+            "properties": {
+              "sorted": {
+                "type": "boolean",
+                "x-stoplight": {
+                  "id": "dah4ds1wfyt2q"
+                }
+              },
+              "unsorted": {
+                "type": "boolean",
+                "x-stoplight": {
+                  "id": "2y6nfkdqi4av5"
+                }
+              },
+              "empty": {
+                "type": "boolean",
+                "x-stoplight": {
+                  "id": "xh059gizh5g0o"
+                },
+                "description": "If the response is empty"
+              }
+            }
+          },
+          "offset": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "p960u6sqix6ez"
+            },
+            "description": "Results before the current responses"
+          },
+          "pageNumber": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "plc15a3v0o4v0"
+            },
+            "description": "Number of the current page"
+          },
+          "pageSize": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "qb1z5143ase5n"
+            },
+            "description": "Number of elements in the current page"
+          },
+          "paged": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "dwwiemeaw22t2"
+            }
+          },
+          "unpaged": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "mqt98bl745dul"
+            }
+          }
+        }
+      },
+      "WebhookDTO": {
+        "title": "WebhookDTO",
+        "x-stoplight": {
+          "id": "irmq3h5nhg9ey"
+        },
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "orderId": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "9y91f178tm94w"
+            },
+            "description": "Order Id of the transaction"
+          },
+          "transactionId": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "doc4cqjlapxp8"
+            },
+            "description": "Id of the transaction related to the webhook"
+          },
+          "value": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "1w95237zaxwsk",
+              "explicitProperties": [
+                "type",
+                "format"
+              ]
+            },
+            "format": "double"
+          },
+          "format": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "da8me6wry4lhb"
+            }
+          },
+          "currency": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "zk3jhvyanlmfb"
+            }
+          },
+          "status": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "334u54vj7pbyk"
+            }
+          },
+          "transactionType": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "122jsdr2v2xjx"
+            },
+            "description": "1 = Deposit; 2 = Withdrawal"
+          },
+          "date": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "6r2rllx5fiuyn"
+            },
+            "format": "date"
+          },
+          "attempts": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "mzxt898jxkv6y"
+            },
+            "description": "Attempts to send the webhook"
+          },
+          "success": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "62hu1co0g8bok"
+            },
+            "description": "If the webhook was received successfully"
+          },
+          "solicitedBy": {
+            "x-stoplight": {
+              "id": "s3xmr8p9jaaks"
+            },
+            "description": "If any user request to resend the webhook, they will be identified in this field",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "x-stoplight": {
+                  "id": "91zsz258u3ajj"
+                }
+              },
+              "username": {
+                "type": "string",
+                "x-stoplight": {
+                  "id": "s7qxgj4063jbt"
+                }
+              },
+              "lastLogin": {
+                "type": "string",
+                "x-stoplight": {
+                  "id": "2byfp1pyb7496"
+                }
+              }
+            }
+          },
+          "active": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "66xof9vqecwmh"
+            },
+            "description": "If the webhook is still active or not"
+          },
+          "body": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "bifm0th0udqmz"
+            },
+            "description": "Webhook body in stringfied JSON"
+          },
+          "header": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "g0nv6p5lprstd"
+            },
+            "description": "Webhook headers in stringfied JSON"
+          },
+          "response": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "ozoyuxaj3c1uu"
+            },
+            "description": "Webhook response in stringfied JSON"
+          },
+          "url": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "vrb9oa13mgdbu"
+            },
+            "description": "Url that the webhook was sent to"
+          },
+          "reason": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "3ko4e9f3ysmbx"
+            }
+          }
+        }
+      },
+      "Company": {
+        "title": "Company",
+        "x-stoplight": {
+          "id": "bgka5p13xbya1"
+        },
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "cnpj": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "6ih8twu4q80ch"
+            }
+          },
+          "email": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "1ix7hqkvwvgwg"
+            }
+          },
+          "phone": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "lrlqxvuqzs2li"
+            }
+          },
+          "url": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "qj7iw0kes6qz3"
+            }
+          },
+          "fantasyName": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "g3gfdasmb0apb"
+            }
+          },
+          "balance": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "1emuwd31r0rqi"
+            }
+          },
+          "balanceMask": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "oqvdtm48tswzg"
+            }
+          },
+          "feeIn": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "r1nsjrf3jbsdt",
+              "explicitProperties": [
+                "type",
+                "format"
+              ]
+            },
+            "format": "double"
+          },
+          "feeOut": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "9sw52qeyywtrv",
+              "explicitProperties": [
+                "type",
+                "format"
+              ]
+            },
+            "format": "double"
+          },
+          "safewayFeeIn": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "2w5a3wwj7jp8w"
+            }
+          },
+          "safewayFeeOut": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "4ie2r57rvetu1"
+            }
+          },
+          "ageRestriction": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "mjojfffomcgnp"
+            }
+          },
+          "isAgent": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "x8hvn7pkkg5y8"
+            }
+          },
+          "callbackAPI": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "qq4ly7hdtvf2g"
+            }
+          },
+          "category": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "rskbkd1d6m6b3"
+            },
+            "description": "Company's category. Possible values are:\r\n\r\n- Bet;\r\n- Fantasy;\r\n- Poker"
+          },
+          "companyGroupName": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "tvq6fbb0eeb6m"
+            }
+          },
+          "companyGroupId": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "6plowmz8rbb5n"
+            }
+          },
+          "clientId": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "hvjcrhjuqqk0r"
+            }
+          },
+          "depositBlocked": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "wa9xh1taqfi5o"
+            }
+          },
+          "withdrawalBlocked": {
+            "type": "boolean",
+            "x-stoplight": {
+              "id": "cgd8c773312t0"
+            }
+          }
+        }
+      },
+      "ExtractDTO": {
+        "title": "ExtractDTO",
+        "x-stoplight": {
+          "id": "64dxc7gs4wapl"
+        },
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "b7omgf61ldzc9"
+            }
+          },
+          "date": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "a6b8lemz33rkw"
+            },
+            "format": "date"
+          },
+          "format": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "r8pwoebli9rj8"
+            }
+          },
+          "value": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "n39nrxwezin47"
+            }
+          },
+          "registry": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "2za8mhcf1gxsz"
+            }
+          },
+          "customer": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "db8quetty42vg"
+            }
+          },
+          "type": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "j2pg7yaqrq5fa"
+            }
+          },
+          "paymentCode": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "i1doh7ruxc4wd"
+            }
+          },
+          "fee": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "qv3naq2e9dsnu"
+            }
+          },
+          "safewayFee": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "pnkl4v47zjufj"
+            }
+          },
+          "valueTotal": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "bdr5jb71xewrh"
+            }
+          },
+          "end2endId": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "k3x3a6eyqxtrw"
+            }
+          },
+          "feeMask": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "qoq9s2m4htndz"
+            }
+          },
+          "valueTotalMask": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "1kc4pezqs3a17"
+            }
+          },
+          "safewayFeeMask": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "5txuvr4jg6794"
+            }
+          },
+          "": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "3w379ioyjfkoe"
+            }
+          }
+        }
+      },
+      "Payer": {
+        "title": "Payer",
+        "x-stoplight": {
+          "id": "kydw74y1oc0tl"
+        },
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "1tz982ednpu7l"
+            }
+          },
+          "registry": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "63ijqx9f1untd"
+            }
+          },
+          "name": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "4pitd453aqonx"
+            }
+          }
+        },
+        "description": "Informations of the deposit's payer."
+      },
+      "RegisteredBankAccountDeposits": {
+        "title": "RegisteredBankAccount",
+        "x-stoplight": {
+          "id": "soej92xyvffue"
+        },
+        "type": "object",
+        "description": "Customer's registered bank account in your system. Should inform from which account the payment is going to be made from.",
+        "properties": {
+          "accountCode": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "mp8jgo1fbkp9d"
+            },
+            "description": "Customer's account number",
+            "example": "123456"
+          },
+          "digit": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "pcb2cfh1l35vq"
+            },
+            "description": "Customer's account digit",
+            "example": "1"
+          },
+          "agency": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "z9cxheed83n1b"
+            },
+            "description": "Customer's account agency number",
+            "example": "0123"
+          },
+          "bankCode": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "745rtryecscky"
+            },
+            "description": "Bank's identification code. To obtain a full list of bank codes, check [Deposit's bank codes](reference/SafeWay.json/paths/~1deposits~1bankCodes/get)\r\n\r\nExample: 033 = Santander",
+            "example": "033"
+          },
+          "type": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "1hjuysl98mf0a"
+            },
+            "description": "Account type. Can be 1 for Checkings account or 2 for Savings account.",
+            "example": 1
+          }
+        }
+      },
+      "CompanyBalanceDTO": {
+        "title": "CompanyBalanceDTO",
+        "x-stoplight": {
+          "id": "0b8jf64jpzitn"
+        },
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "ibf3uz3hbx80o"
+            },
+            "description": "Company's name"
+          },
+          "companyBalance": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "hpeh1aa5axhpp"
+            },
+            "format": "double",
+            "description": "Company's balance in Long value",
+            "example": 10003400
+          },
+          "companyBalanceMask": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "dcndfdva0wclt"
+            },
+            "description": "Masked value",
+            "example": "\"100.034,00\""
+          },
+          "balanceDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "xgf5n1q3eb1il"
+            },
+            "description": "Date of the last transaction until the passed date"
+          },
+          "providers": {
+            "type": "array",
+            "x-stoplight": {
+              "id": "rpp3d0xk895js"
+            },
+            "items": {
+              "x-stoplight": {
+                "id": "df7eswobwy8sh"
+              },
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "x-stoplight": {
+                    "id": "vi313w74t47k6"
+                  }
+                },
+                "balance": {
+                  "type": "number",
+                  "x-stoplight": {
+                    "id": "sz9cns6gy2k4y"
+                  },
+                  "format": "double"
+                },
+                "date": {
+                  "type": "string",
+                  "x-stoplight": {
+                    "id": "khtvm7omo87ix"
+                  }
+                },
+                "balanceMask": {
+                  "type": "string",
+                  "x-stoplight": {
+                    "id": "nh13h05rixwgc"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": ""
+      },
+      "RegisteredBankAccountWithdrawal": {
+        "title": "RegisteredBankAccount",
+        "x-stoplight": {
+          "id": "djwuvkh3zf60i"
+        },
+        "type": "object",
+        "description": "Customer's registered bank account in your system. Should inform to what account the payment is going to be made to.",
+        "properties": {
+          "accountCode": {
+            "type": "string",
+            "description": "Customer's account number",
+            "example": "123456"
+          },
+          "digit": {
+            "type": "string",
+            "description": "Customer's account digit",
+            "example": "1"
+          },
+          "agency": {
+            "type": "string",
+            "description": "Customer's account agency number",
+            "example": "0123"
+          },
+          "bankCode": {
+            "type": "string",
+            "description": "Bank's identification code. To obtain a full list of bank codes, check [Withdrawal's bank codes](reference/SafeWay.json/paths/~1withdrawals~1bankCodes/get)\r\n\r\nExample: 033 = Santander",
+            "example": "033"
+          },
+          "type": {
+            "type": "number",
+            "description": "Account type. Can be 1 for Checkings account or 2 for Savings account.",
+            "example": 1
+          }
+        }
+      },
+      "BankCodesEnum": {
+        "title": "BankCodesEnum",
+        "x-stoplight": {
+          "id": "nb8yrggqisf6c"
+        },
+        "type": "object",
+        "properties": {
+          "cod": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "u07ntk4u79l99"
+            },
+            "description": "Bank code",
+            "example": "341"
+          },
+          "description": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "xx4hb5wzenr0c"
+            },
+            "description": "Bank's name",
+            "example": "Itaú Unibanco S.A."
+          },
+          "ispb": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "yhwmyfcjprbkf"
+            },
+            "description": "Bank's ISPB",
+            "example": "60701190"
+          }
+        }
+      },
+      "ManualTransferTopazioDTO": {
+        "title": "ManualTransferDTO",
+        "x-stoplight": {
+          "id": "a8f6howzzagel"
+        },
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "57tjdwfxvcwc1"
+            }
+          },
+          "value": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "r3wkg7yk1mma5"
+            },
+            "description": "Value operated in the transaction."
+          },
+          "feeValue": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "ogzn67xhcy6wl"
+            },
+            "description": "Value of the fee for the transaction."
+          },
+          "type": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "xxx5g20fnr1am"
+            },
+            "description": "Type of the transaction (1: Deposit; 2: Withdrawal)"
+          },
+          "typeDescription": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "r7ddj2r659d08"
+            }
+          },
+          "date": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "mce0kztcxpxm7"
+            },
+            "format": "date"
+          },
+          "format": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "naifmzhlxbtb5"
+            },
+            "description": "Format ID of the transaction."
+          },
+          "formatDescription": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "6n16dhlt9ngf9"
+            },
+            "description": "Description for the transaction's format"
+          },
+          "extractType": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "yk9srh8szxzhc"
+            },
+            "description": "Type ID of the transaction (19: owner to transactional account; 20: transactional to owner account)."
+          },
+          "extractTypeDescription": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "y3poj761tojfj"
+            },
+            "description": "Description for the extract type. Can be either:\r\n- Transferência da conta proprietária para a transacional.\r\n- Transferência da conta transacional para a proprietária."
+          },
+          "company": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "23kd0iojiz291"
+            }
+          },
+          "companyId": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "oks19sb0son0g"
+            }
+          },
+          "status": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "xiyeej33j2g96"
+            },
+            "description": "Transaction's status ID. Can be:\r\n- 1: Processing;\r\n- 2: Received;\r\n- 3: Refunded;\r\n- 4: Manually Approved;\r\n- 5: Rejected."
+          },
+          "statusDescription": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "0ako1boltqqi9"
+            }
+          },
+          "manualTransferDocumentDTOS": {
+            "x-stoplight": {
+              "id": "ps3ksqgwc46mq"
+            },
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ManualTransferDocument"
+            }
+          }
+        }
+      },
+      "TopazioTransactionDTO": {
+        "title": "NewTopazioTransactionDTO",
+        "x-stoplight": {
+          "id": "fobd9695i0fjd"
+        },
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "336c5mk4w3s9w"
+            },
+            "description": "Amount to transfer to the account."
+          }
+        }
+      },
+      "BalancesProviders": {
+        "title": "BalancesProviders",
+        "x-stoplight": {
+          "id": "2ze3xbzw9302t"
+        },
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "nxuxn0xmcgoaw"
+            }
+          },
+          "balance": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "twahdaiz34195"
+            },
+            "format": "double",
+            "description": "Account balance in Long (Eg: 25121)"
+          },
+          "balanceMask": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "kve90p4zx1ih3"
+            },
+            "description": "Masked value for balance (Eg: \"251,21\")"
+          }
+        }
+      },
+      "ManualTransferDocument": {
+        "title": "ManualTransferDocument",
+        "x-stoplight": {
+          "id": "s6j9gc79w42qu"
+        },
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "ksr4y2i87nemm"
+            }
+          },
+          "name": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "tuzu5730ytjaa"
+            }
+          },
+          "path": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "aphvzg0tjtqjt"
+            }
+          },
+          "extension": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "d5z8zx60gg5kc"
+            }
+          },
+          "date": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "lxfkhhgj7t05u"
+            }
+          },
+          "type": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "kgc9dfccmo8n9"
+            }
+          },
+          "typeDescription": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "hm7456wqwntho"
+            }
+          }
+        },
+        "description": "Object describing the path of download for the transfer's receipt"
+      },
+      "DepositRefundDTO": {
+        "title": "DepositRefundDTO",
+        "x-stoplight": {
+          "id": "9ey6s05gcinyd"
+        },
+        "type": "object",
+        "properties": {
+          "depositId": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "h97zp1lc0p5y0"
+            },
+            "description": "Original transaction's ID."
+          },
+          "partialRefundId": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "bxrhjveyhb02k"
+            },
+            "description": "ID of the created refund."
+          },
+          "value": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "q4fpvolnpzo2b"
+            },
+            "description": "Original value"
+          },
+          "valuePartialRefund": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "amfqfk12sglxw"
+            },
+            "description": "Refunded value"
+          },
+          "format": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "txz80ei88ki89"
+            }
+          },
+          "status": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "l6fr47rcgq0pf"
+            },
+            "description": "Deposit's status"
+          },
+          "statusDescription": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "g08t5un3fy125"
+            },
+            "description": "Deposit's status description"
+          },
+          "statusPartialRefund": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "7ubt4yjntyyvo"
+            },
+            "description": "Refund status code"
+          },
+          "statusPartialRefundDescription": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "fvgnylhfaqmvz"
+            },
+            "description": "Refund status"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/CustomerDetailDTO"
+          },
+          "orderId": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "4j062ntl52y23"
+            }
+          },
+          "date": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "ei81f4ss7zekl"
+            },
+            "format": "date"
+          },
+          "targetAccount": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "o5hodbg7y4y46"
+            }
+          },
+          "companyName": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "bxn31yc7c3ppw"
+            }
+          },
+          "bankAccount": {
+            "$ref": "#/components/schemas/BankAccount"
+          },
+          "complianceStatus": {
+            "x-stoplight": {
+              "id": "h0j7q8i0qkmw7"
+            },
+            "type": "integer",
+            "description": "1 - Accepted\r\n\r\n2 - Attention\r\n\r\n3 - Rejected\r\n\r\n4 - Compliance Error\r\n\r\n5 - Accepted Without Consult\r\n\r\n50 - Rejected Minor\r\n\r\n100 - Error"
+          },
+          "payer": {
+            "$ref": "#/components/schemas/CustomerDetailDTO"
+          }
+        }
+      },
+      "CustomerDetailDTO": {
+        "title": "CustomerDetailDTO",
+        "x-stoplight": {
+          "id": "qglezzznjqv1r"
+        },
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "hnpv9qpstguer"
+            }
+          },
+          "registry": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "65gmpnruc6qw9"
+            }
+          },
+          "name": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "f8yg60rsc2nnz"
+            }
+          }
+        }
+      },
+      "PartialRefund": {
+        "title": "PartialRefund",
+        "x-stoplight": {
+          "id": "aodgj9awb83vd"
+        },
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "q9a6cteyh235s"
+            }
+          },
+          "value": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "nt38867yjp2fh"
+            },
+            "description": "Refunded value"
+          },
+          "createdDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "vmgzo3klv210d"
+            }
+          },
+          "processedDate": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "jxe380vpfh5pg"
+            }
+          },
+          "transactionId": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "heejemfakrbj4"
+            }
+          },
+          "status": {
+            "type": "integer",
+            "x-stoplight": {
+              "id": "ijd9a6juvckpp"
+            },
+            "description": "Status code"
+          },
+          "statusDescription": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "j5ho1dz6mrpkz"
+            },
+            "description": "Status descrption. May be:\r\n\r\n1 - Processing; \r\n\r\n2 - Received; \r\n\r\n3 - Canceled"
+          },
+          "returnId": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "xeirpkuusyc8s"
+            }
+          },
+          "description": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "a2i7hnekjhbuu"
+            }
+          },
+          "orderId": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "uhduklnom1pzg"
+            }
+          },
+          "fee": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "p0qabaak6uggo"
+            }
+          },
+          "safewayFee": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "3tk9ukyofoa8i"
+            }
+          },
+          "feeValue": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "w1lxosnqp17y5"
+            }
+          },
+          "safewayFeeValue": {
+            "type": "number",
+            "x-stoplight": {
+              "id": "bdylnhaulfotj"
+            }
+          },
+          "extractType": {
+            "type": "string",
+            "x-stoplight": {
+              "id": "itljrp5l08lxs"
+            },
+            "description": "Will always be \"IN_PARTIAL_REVERSAL\"."
+          }
+        }
+      },
+      "CreditCardCustomer": {
+        "type": "object",
+        "required": [
+          "name",
+          "documentNumber"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Customer's name."
+          },
+          "documentNumber": {
+            "type": "string",
+            "description": "Customer's CPF/CNPJ."
+          },
+          "email": {
+            "type": "string",
+            "description": "Customer's email."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Customer's phone."
+          }
+        }
+      },
+      "CreditCardCheckoutCreate": {
+        "type": "object",
+        "required": [
+          "value",
+          "orderId",
+          "customer"
+        ],
+        "properties": {
+          "value": {
+            "type": "number",
+            "format": "double",
+            "description": "Deposit amount, in the chosen currency.",
+            "example": 150.0
+          },
+          "orderId": {
+            "type": "string",
+            "description": "Order ID in your system."
+          },
+          "absorbFee": {
+            "type": "boolean",
+            "default": true,
+            "description": "When true, the company absorbs the fee. When false, the fee is added on top of the value."
+          },
+          "currency": {
+            "type": "string",
+            "default": "BRL",
+            "description": "Currency, example: \"BRL\"."
+          },
+          "customer": {
+            "$ref": "#/components/schemas/CreditCardCustomer"
+          },
+          "saveCard": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, the card is saved after a successful charge so it can be reused later for one-click and recurring charges. In the SafeWay-Hosted Payment Page (Non-Transparent Checkout) flow, the saved card's ID is sent in the webhook notification payload (`cardId`)."
+          }
+        }
+      },
+      "CreditCardCheckoutCreateResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Deposit ID."
+          },
+          "orderId": {
+            "type": "string",
+            "description": "Order ID in your system."
+          },
+          "checkoutHash": {
+            "type": "string",
+            "description": "Hash that ties the payment to this checkout."
+          },
+          "checkoutUrl": {
+            "type": "string",
+            "description": "Payment link where the customer fills in the card data and submits the payment."
+          },
+          "checkoutValue": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Checkout amount in cents. To get the value in the currency unit, divide by 100."
+          },
+          "checkoutValueMask": {
+            "type": "string",
+            "description": "Formatted checkout amount, e.g. \"1.234,56\"."
+          },
+          "absorbFee": {
+            "type": "boolean",
+            "description": "Whether the company absorbs the fee."
+          },
+          "saveCard": {
+            "type": "boolean",
+            "description": "Whether the card will be saved for future use after a successful charge."
+          },
+          "checkoutExpirationDate": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Date and time the checkout expires (epoch millis)."
+          },
+          "checkoutExpirationDateMask": {
+            "type": "string",
+            "description": "Formatted expiration date (dd/MM/yyyy HH:mm:ss)."
+          },
+          "checkoutCreationDate": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Date and time the checkout was created (epoch millis)."
+          },
+          "checkoutCreationDateMask": {
+            "type": "string",
+            "description": "Formatted creation date (dd/MM/yyyy HH:mm:ss)."
+          }
+        }
+      },
+      "Tokenization": {
+        "type": "object",
+        "description": "Tokenization data for the active card provider. The fields present depend on the provider (`code`).",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "Code of the card provider used in the transaction."
+          },
+          "transactionalToken": {
+            "type": "string",
+            "description": "For code 16. Token used to authenticate the tokenization call to the provider."
+          },
+          "baseUrl": {
+            "type": "string",
+            "description": "For code 16. Full URL to tokenize the card (POST the card data to this URL)."
+          },
+          "publicKeyId": {
+            "type": "string",
+            "description": "For code 15. ID of the public key."
+          },
+          "publicKey": {
+            "type": "string",
+            "description": "For code 15. Public key used to encrypt the card."
+          },
+          "createdAt": {
+            "type": "integer",
+            "format": "int64",
+            "description": "For code 15. Creation timestamp (epoch millis)."
+          },
+          "expiresAt": {
+            "type": "integer",
+            "format": "int64",
+            "description": "For code 15. Expiration timestamp (epoch millis)."
+          }
+        }
+      },
+      "CreditCardHolderPhone": {
+        "type": "object",
+        "required": [
+          "countryCode",
+          "areaCode",
+          "localNumber"
+        ],
+        "properties": {
+          "countryCode": {
+            "type": "string",
+            "description": "Phone country code."
+          },
+          "areaCode": {
+            "type": "string",
+            "description": "Phone area code."
+          },
+          "localNumber": {
+            "type": "string",
+            "description": "Local phone number."
+          }
+        }
+      },
+      "CreditCardBillingAddress": {
+        "type": "object",
+        "required": [
+          "country",
+          "state",
+          "city",
+          "neighborhood",
+          "street",
+          "number",
+          "zipcode"
+        ],
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 country code (2 uppercase letters).",
+            "example": "BR"
+          },
+          "state": {
+            "type": "string",
+            "description": "State (2 uppercase letters).",
+            "example": "SP"
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "neighborhood": {
+            "type": "string",
+            "maxLength": 45
+          },
+          "street": {
+            "type": "string",
+            "maxLength": 54
+          },
+          "number": {
+            "type": "string",
+            "maxLength": 5
+          },
+          "complement": {
+            "type": "string",
+            "maxLength": 14
+          },
+          "zipcode": {
+            "type": "string",
+            "maxLength": 9
+          }
+        }
+      },
+      "CreditCardTokenizedInfo": {
+        "type": "object",
+        "required": [
+          "holderName",
+          "holderDocumentNumber",
+          "hash"
+        ],
+        "properties": {
+          "holderName": {
+            "type": "string",
+            "description": "Cardholder name."
+          },
+          "holderDocumentNumber": {
+            "type": "string",
+            "description": "Cardholder CPF/CNPJ."
+          },
+          "holderEmail": {
+            "type": "string"
+          },
+          "holderPhone": {
+            "$ref": "#/components/schemas/CreditCardHolderPhone"
+          },
+          "billingAddress": {
+            "$ref": "#/components/schemas/CreditCardBillingAddress"
+          },
+          "hash": {
+            "type": "string",
+            "description": "Tokenized card value produced by the tokenization step. Used to pay with a new card."
+          },
+          "saveCard": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, the card is saved after a successful charge so it can be reused later for one-click and recurring charges. In the Self-Hosted Payment Page (Transparent Checkout) flow, the saved card's ID is returned in this request's response (`creditCardId`)."
+          }
+        }
+      },
+      "CreditCardDepositTokenizedInsert": {
+        "type": "object",
+        "required": [
+          "value",
+          "installments",
+          "orderId"
+        ],
+        "properties": {
+          "value": {
+            "type": "number",
+            "format": "double",
+            "description": "Deposit amount, in the chosen currency.",
+            "example": 150.0
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency, example: \"BRL\"."
+          },
+          "installments": {
+            "type": "integer",
+            "description": "Number of installments (1 to 12)."
+          },
+          "softDescriptor": {
+            "type": "string",
+            "maxLength": 13,
+            "pattern": "^[a-zA-Z0-9 ]+$",
+            "description": "Text shown on the cardholder's invoice. Letters, numbers and spaces only."
+          },
+          "orderId": {
+            "type": "string",
+            "description": "Order ID in your system."
+          },
+          "dfpId": {
+            "type": "string",
+            "description": "Device fingerprint ID, when available."
+          },
+          "customer": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreditCardCustomer"
+              }
+            ],
+            "description": "Required when paying with a new card (`creditCard`). Not needed for a saved card (`creditCardId`)."
+          },
+          "creditCard": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreditCardTokenizedInfo"
+              }
+            ],
+            "description": "A new (not yet saved) tokenized card. Provide either `creditCard` or `creditCardId`, never both."
+          },
+          "creditCardId": {
+            "type": "integer",
+            "description": "ID of a previously saved card. Provide either `creditCardId` or `creditCard`, never both. An archived card cannot be used in a transaction."
+          },
+          "creditCardHolderDocumentNumber": {
+            "type": "string",
+            "description": "Cardholder CPF/CNPJ. Optional safeguard for the saved card (`creditCardId`) flow. When sent, it must match the saved card's holder document, otherwise the request is rejected."
+          },
+          "absorbFee": {
+            "type": "boolean",
+            "description": "When true, the company absorbs the fee. Defaults to true."
+          },
+          "simulateStatus": {
+            "type": "integer",
+            "enum": [
+              10,
+              1,
+              3,
+              5
+            ],
+            "description": "**Sandbox only.** Simulates the synchronous result of the deposit, by status code: `10` approved (default when omitted), `1` processing (leaves the deposit awaiting an asynchronous event), and `3` canceled or `5` rejected (both make the request fail, simulating a declined charge or a communication failure). Sending this field in production returns an error. See the [Sandbox](docs/resource-creditCardDeposits.md#simulating-payments-in-the-sandbox-environment) section."
+          }
+        }
+      },
+      "CreditCardDeposit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Deposit ID."
+          },
+          "date": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Date the deposit was created (epoch millis)."
+          },
+          "dateMask": {
+            "type": "string",
+            "description": "Formatted creation date (dd/MM/yyyy HH:mm)."
+          },
+          "value": {
+            "type": "number",
+            "format": "double",
+            "description": "Deposit amount, in the chosen currency."
+          },
+          "valueMask": {
+            "type": "string",
+            "description": "Formatted deposit amount, e.g. \"1.234,56\"."
+          },
+          "formatCode": {
+            "type": "integer",
+            "description": "Deposit format code (4 = Credit Card)."
+          },
+          "format": {
+            "type": "string",
+            "description": "Deposit format.",
+            "example": "CREDIT_CARD"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/CustomerDTO"
+          },
+          "complianceStatus": {
+            "type": "string",
+            "description": "Compliance status of the deposit. Usually null."
+          },
+          "complianceStatusDescription": {
+            "type": "string",
+            "description": "Compliance status description."
+          },
+          "installments": {
+            "type": "integer",
+            "description": "Number of installments."
+          },
+          "creditCardId": {
+            "type": "integer",
+            "description": "ID of the card used or saved. Null when `saveCard` is false."
+          }
+        }
+      },
+      "CreditCardDepositDetails": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Credit card deposit ID."
+          },
+          "depositId": {
+            "type": "integer",
+            "description": "Parent deposit ID (same value returned as `id` by POST /deposits/credit-card)."
+          },
+          "status": {
+            "type": "string",
+            "description": "Deposit status."
+          },
+          "provider": {
+            "type": "string",
+            "description": "Payment provider."
+          },
+          "providerTransactionId": {
+            "type": "string",
+            "description": "Transaction ID at the provider."
+          },
+          "payer": {
+            "$ref": "#/components/schemas/TransactionInfo"
+          },
+          "createdDate": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Date the deposit was created (epoch millis)."
+          },
+          "createdDateMask": {
+            "type": "string",
+            "description": "Formatted creation date (dd/MM/yyyy HH:mm)."
+          },
+          "statusDescription": {
+            "type": "string"
+          },
+          "checkoutValue": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Checkout amount in cents. Null when the deposit was not created through a checkout."
+          },
+          "checkoutValueMask": {
+            "type": "number",
+            "format": "double",
+            "description": "Checkout amount in the currency unit, e.g. 150.00."
+          },
+          "paymentValue": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Amount actually charged, in cents."
+          },
+          "paymentValueMask": {
+            "type": "number",
+            "format": "double",
+            "description": "Charged amount in the currency unit, e.g. 150.00."
+          },
+          "numberOfInstallments": {
+            "type": "integer"
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "installments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreditCardInstallmentDetails"
+            }
+          }
+        }
+      },
+      "CreditCardInstallmentDetails": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "description": "Installment number."
+          },
+          "status": {
+            "type": "string",
+            "description": "Installment status."
+          },
+          "estimatedPaymentDate": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Estimated settlement date (epoch millis)."
+          },
+          "estimatedPaymentDateMask": {
+            "type": "string",
+            "description": "Formatted estimated settlement date (dd/MM/yyyy)."
+          },
+          "paymentDate": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Settlement date (epoch millis). Null until the installment is settled."
+          },
+          "paymentDateMask": {
+            "type": "string",
+            "description": "Formatted settlement date (dd/MM/yyyy)."
+          },
+          "value": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Installment value, in cents."
+          },
+          "valueMask": {
+            "type": "number",
+            "format": "double",
+            "description": "Installment value in the currency unit, e.g. 50.00."
+          }
+        }
+      },
+      "TransactionInfo": {
+        "type": "object",
+        "properties": {
+          "registry": {
+            "type": "string",
+            "description": "Payer CPF/CNPJ."
+          },
+          "name": {
+            "type": "string",
+            "description": "Payer name."
+          }
+        }
+      },
+      "CreditCardHolder": {
+        "type": "object",
+        "properties": {
+          "documentNumber": {
+            "type": "string",
+            "description": "Cardholder CPF/CNPJ."
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "object",
+            "properties": {
+              "countryCode": {
+                "type": "string",
+                "description": "Phone country code."
+              },
+              "areaCode": {
+                "type": "string",
+                "description": "Phone area code."
+              },
+              "localNumber": {
+                "type": "string",
+                "description": "Local phone number."
+              }
+            }
+          }
+        }
+      },
+      "Address": {
+        "type": "object",
+        "properties": {
+          "zipCode": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "neighborhood": {
+            "type": "string"
+          },
+          "street": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "complement": {
+            "type": "string"
+          }
+        }
+      },
+      "CreditCard": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "holder": {
+            "$ref": "#/components/schemas/CreditCardHolder"
+          },
+          "expirationMonth": {
+            "type": "string"
+          },
+          "expirationYear": {
+            "type": "string"
+          },
+          "firstSixDigits": {
+            "type": "string"
+          },
+          "lastFourDigits": {
+            "type": "string"
+          },
+          "billingAddress": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "createdAt": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updatedAt": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "Authorization": {
+        "type": "oauth2",
+        "flows": {
+          "password": {
+            "refreshUrl": "",
+            "scopes": {},
+            "tokenUrl": "/oauth/token"
+          }
+        },
+        "description": "Refer to the [Authentication page](docs/resource_authentication.md) on the left panel to see how to get your token and more details."
+      }
+    }
+  }
+}

@@ -1,0 +1,2833 @@
+{
+  "info": {
+    "_postman_id": "f71c1b62-4d45-4cdd-9ab1-bdeffa51f50d",
+    "name": "SafeWay API - External",
+    "description": "Safeway API collection for integration with our payment method.\n\n[Click here to access the complete documentation](https://thesafeway.stoplight.io/)\n\n# Getting started\n\nTo begin navigating through our endpoints, its important to set up some variables.\n\n1. Click on the \"Variables\" tab\n    \n2. Fill in both the \"Initial value\" and \"Current value\" of the following variables:\n    \n\n- baseUrl: Environment setup. For sandbox, you should use \"[https://test.thesafeway.com.br:9773\"](https://test.thesafeway.com.br:9773)\n    \n- clientId: Client ID that was sent to you by an Administrator\n    \n- secretId: Secret ID that was sent to you by an Administrator\n    \n- username: Username used to log in\n    \n- password: Password used to log in\n    \n\n# Authenticating\n\nAfter you have set all of the variables in the previous step, you can generate your token and access our endpoints. Safeway's API uses the OAuth 2.0 protocol for authorization.\n\nTo generate your access token, follow the following steps:\n\n1. Click on the \"Authorization\" tab and scroll to the end of the page.\n    \n2. Click on \"Get new access token\"\n    \n3. If all of the variables are correctly set, you should see a confirmation popup.\n    \n4. Click \"Proceed\" and then on \"Use token\". You should now be able to access our endpoints.\n    \n\n> After some time, this generated access token will expire. When it does, just follow these steps again to get a new token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54626665",
+    "_collection_link": "https://go.postman.co/collection/54626665-f71c1b62-4d45-4cdd-9ab1-bdeffa51f50d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Extracts",
+      "item": [
+        {
+          "name": "List extracts with pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/extracts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "extracts"
+              ],
+              "query": [
+                {
+                  "key": "cpf",
+                  "value": "12345678900",
+                  "description": "Transactions of a specific user, informed by its CPF",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "dateBegin",
+                  "value": "01/07/2024",
+                  "description": "Initial date to find the transactions",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "dateEnd",
+                  "value": "17/07/2024",
+                  "description": "Date limit to find the transactions",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "linesPerPage",
+                  "value": "10",
+                  "description": "Results brought per request",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "date",
+                  "description": "Parameter used for ordering",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "description": "Number of the page",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "types",
+                  "value": "1,2,3",
+                  "description": "Types of transaction to filter separated by a comma.",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "direction",
+                  "value": "DESC",
+                  "description": "Direction of ordering (DESC, ASC)",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/extracts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "extracts"
+                  ],
+                  "query": [
+                    {
+                      "key": "cpf",
+                      "value": "12345678900",
+                      "description": "Transactions of a specific user, informed by its CPF",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "dateBegin",
+                      "value": "01/07/2024",
+                      "description": "Initial date to find the transactions\n\n",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "dateEnd",
+                      "value": "17/07/2024",
+                      "description": "Date limit to find the transactions",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "linesPerPage",
+                      "value": "10",
+                      "description": "Results brought per request",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "orderBy",
+                      "value": "date",
+                      "description": "Parameter used for ordering",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "description": "Number of the page",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "types",
+                      "value": "1,2,3",
+                      "description": "Types of transaction to filter separated by a comma.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "direction",
+                      "value": "DESC",
+                      "description": "Direction of ordering (DESC, ASC)",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1234,\n        \"status\": \"Received\",\n        \"date\": 1720187174247,\n        \"format\": \"Bank Transference\",\n        \"value\": -102,\n        \"company\": \"Example Company\",\n        \"group\": \"Example group\",\n        \"registry\": \"12345678995\",\n        \"customer\": \"Example Customer's name\",\n        \"type\": \"Saque\",\n        \"paymentCode\": \"gd6cf16a-chf6-48ge-by74-8ec12jv8928a\",\n        \"fee\": -5,\n        \"safewayFee\": -6,\n        \"valueTotal\": -107,\n        \"safewayValueTotal\": -108,\n        \"apiSetup\": 1,\n        \"end2endId\": \"E195405358040705134604152160540\",\n        \"valueTotalMask\": \"-1,07\",\n        \"safewayFeeMask\": \"-0,06\",\n        \"safewayValueTotalMask\": \"-1,08\",\n        \"valueMask\": \"-1,02\",\n        \"dateMask\": \"05/07/2024 10:46\",\n        \"feeMask\": \"-0,05\"\n    },\n    {\n        \"id\": 1235,\n        \"status\": \"Received\",\n        \"date\": 1720187174247,\n        \"format\": \"PIX\",\n        \"value\": -109,\n        \"company\": \"Example Company\",\n        \"group\": \"Example group\",\n        \"registry\": \"12345678995\",\n        \"customer\": \"Example Customer's name\",\n        \"type\": \"Depósito\",\n        \"paymentCode\": \"gf6cf66a-chf6-85ge-by74-8vc64jv892bc\",\n        \"fee\": -5,\n        \"safewayFee\": -6,\n        \"valueTotal\": -107,\n        \"safewayValueTotal\": -108,\n        \"apiSetup\": 1,\n        \"end2endId\": \"E1954055020240705134604152160540\",\n        \"valueTotalMask\": \"-1,07\",\n        \"safewayFeeMask\": \"-0,06\",\n        \"safewayValueTotalMask\": \"-1,08\",\n        \"valueMask\": \"-1,02\",\n        \"dateMask\": \"05/07/2024 10:46\",\n        \"feeMask\": \"-0,05\"\n    }\n]"
+            }
+          ]
+        }
+      ],
+      "description": "The extract resources makes it easy to list all the transactions in an easy and paginated way. By default, it will include deposits and withdrawals, and all their variations."
+    },
+    {
+      "name": "Deposits",
+      "item": [
+        {
+          "name": "List deposits with pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/deposits",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deposits"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "linesPerPage",
+                  "value": "10",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "date",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "direction",
+                  "value": "DESC",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "id",
+                  "value": "123",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "dateBegin",
+                  "value": "01/01/2024 00:00",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "dateEnd",
+                  "value": "01/01/2024 23:59",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "cpf",
+                  "value": "12345678900",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "name",
+                  "value": "Example Client",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "payerName",
+                  "value": "Example Payer",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "format",
+                  "value": "2,3",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "1,2",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "txid",
+                  "value": "abc123-456fgh",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "end2endid",
+                  "value": "E12345",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "orderId",
+                  "value": "abc123",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "linesPerPage",
+                      "value": "10",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "orderBy",
+                      "value": "date",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "direction",
+                      "value": "DESC",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "id",
+                      "value": "123",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "dateBegin",
+                      "value": "01/01/2024 00:00",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "dateEnd",
+                      "value": "01/01/2024 23:59",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "cpf",
+                      "value": "12345678900",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "name",
+                      "value": "Example Client",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payerName",
+                      "value": "Example Payer",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "format",
+                      "value": "2,3",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "1,2",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "txid",
+                      "value": "abc123-456fgh",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "end2endid",
+                      "value": "E12345",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "orderId",
+                      "value": "abc123",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"content\": [\n        {\n            \"id\": 3056,\n            \"value\": 100,\n            \"format\": \"PIX\",\n            \"status\": \"Rejected\",\n            \"customer\": {\n                \"id\": 143,\n                \"registry\": \"12345678995\",\n                \"email\": \"customeremail@gmail.com\",\n                \"phone\": \"(11) 12121-2121\",\n                \"name\": \"Example Client\",\n                \"balance\": 5901420,\n                \"dateOfBirth\": 852084000000,\n                \"cep\": null,\n                \"pep\": null,\n                \"flag\": null,\n                \"test\": false\n            },\n            \"orderId\": \"435353\",\n            \"date\": 1721155578534,\n            \"targetAccount\": null,\n            \"companyName\": \"Example Company\",\n            \"bankAccount\": null,\n            \"payer\": null,\n            \"valueMask\": \"100,00\",\n            \"dateMask\": \"16/07/2024 15:46:18\",\n            \"complianceStatusDescription\": \"Aceita\",\n            \"customerName\": \"Example Client\",\n            \"customerRegistry\": \"12345678995\"\n        },\n        {\n            \"id\": 3055,\n            \"value\": 200,\n            \"format\": \"PIX\",\n            \"status\": \"Received\",\n            \"customer\": {\n                \"id\": 143,\n                \"registry\": \"12345678995\",\n                \"email\": \"customeremail@gmail.com\",\n                \"phone\": \"(11) 12121-2121\",\n                \"name\": \"Example Client\",\n                \"balance\": 5901420,\n                \"dateOfBirth\": 852084000000,\n                \"cep\": null,\n                \"pep\": null,\n                \"flag\": null,\n                \"test\": false\n            },\n            \"orderId\": \"435353\",\n            \"date\": 1721155567905,\n            \"targetAccount\": null,\n            \"companyName\": \"Example Company\",\n            \"bankAccount\": null,\n            \"payer\": {\n                \"id\": 1,\n                \"registry\": \"12345678995\",\n                \"name\": \"Example Client\"\n            },\n            \"valueMask\": \"200,00\",\n            \"dateMask\": \"16/07/2024 15:46:07\",\n            \"complianceStatusDescription\": \"Aceita\",\n            \"customerName\": \"Example Client\",\n            \"customerRegistry\": \"12345678995\"\n        }\n    ],\n    \"pageable\": {\n        \"sort\": {\n            \"sorted\": true,\n            \"unsorted\": false,\n            \"empty\": false\n        },\n        \"offset\": 0,\n        \"pageSize\": 25,\n        \"pageNumber\": 0,\n        \"unpaged\": false,\n        \"paged\": true\n    },\n    \"last\": true,\n    \"totalPages\": 1,\n    \"totalElements\": 2,\n    \"size\": 25,\n    \"number\": 0,\n    \"sort\": {\n        \"sorted\": true,\n        \"unsorted\": false,\n        \"empty\": false\n    },\n    \"first\": true,\n    \"numberOfElements\": 2,\n    \"empty\": false\n}"
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"unauthorized\",\n    \"error_description\": \"Full authentication is required to access this resource\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Find Deposit By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/deposits/:depositID",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deposits",
+                ":depositID"
+              ],
+              "variable": [
+                {
+                  "key": "depositID",
+                  "value": "1",
+                  "description": "Deposit identifier"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits/:depositID",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits",
+                    ":depositID"
+                  ],
+                  "variable": [
+                    {
+                      "key": "depositID",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\r\n    \"id\": 1,\r\n    \"value\": 100,\r\n    \"format\": \"PIX\",\r\n    \"status\": \"Received\",\r\n    \"customer\": {\r\n        \"id\": 143,\r\n        \"registry\": \"12345678900\",\r\n        \"email\": \"customeremail@gmail.com\",\r\n        \"phone\": \"(11) 12121-2121\",\r\n        \"name\": \"Example Client\",\r\n        \"balance\": 5901420,\r\n        \"dateOfBirth\": 852084000000,\r\n        \"cep\": null,\r\n        \"pep\": null,\r\n        \"flag\": null,\r\n        \"test\": false\r\n    },\r\n    \"orderId\": \"123abc\",\r\n    \"date\": 1721155578534,\r\n    \"targetAccount\": null,\r\n    \"companyName\": \"Example Company\",\r\n    \"bankAccount\": null,\r\n    \"payer\": {\r\n        \"id\": 1,\r\n        \"registry\": \"12345678900\",\r\n        \"name\": \"Example Client\"\r\n    },\r\n    \"valueMask\": \"100,00\",\r\n    \"dateMask\": \"16/07/2024 15:46:18\",\r\n    \"complianceStatusDescription\": \"Aceita\",\r\n    \"customerName\": \"Example Client\",\r\n    \"customerRegistry\": \"12345678900\"\r\n}"
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits/:depositID",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits",
+                    ":depositID"
+                  ],
+                  "variable": [
+                    {
+                      "key": "depositID",
+                      "value": "1",
+                      "description": "Deposit identifier"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"unauthorized\",\n    \"error_description\": \"Full authentication is required to access this resource\"\n}"
+            },
+            {
+              "name": "404",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits/:depositID",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits",
+                    ":depositID"
+                  ],
+                  "variable": [
+                    {
+                      "key": "depositID",
+                      "value": "1",
+                      "description": "Deposit identifier"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"timestamp\": 1721416296776,\n    \"status\": 404,\n    \"error\": \"Não encontrado\",\n    \"message\": \"Deposito não encontrado! Id: 1\",\n    \"path\": \"/deposits/1\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Formats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/deposits/formats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deposits",
+                "formats"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits/formats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits",
+                    "formats"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"description\": \"Bank Transference\",\n        \"name\": null\n    },\n    {\n        \"id\": 2,\n        \"description\": \"Billet\",\n        \"name\": null\n    },\n    {\n        \"id\": 3,\n        \"description\": \"PIX\",\n        \"name\": null\n    },\n    {\n        \"id\": 4,\n        \"description\": \"Credit Card\",\n        \"name\": null\n    }\n]"
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits/formats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits",
+                    "formats"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\r\n    \"error\": \"unauthorized\",\r\n    \"error_description\": \"Full authentication is required to access this resource\"\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Deposit",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"playerCode\": \"123\",\r\n    \"name\": \"Example Client\",\r\n    \"cpf\": \"77729552000\",\r\n    \"email\": \"customer_email@email.com\",\r\n    \"dateOfBirth\": 915494400,\r\n    \"cep\": \"01234567\",\r\n    \"phone\": \"5511789789875\",\r\n    \"value\": 100.0,\r\n    \"format\": 3, // Find on \"List formats\"\r\n    \"targetAccount\": \"001\", // Find on \"List Bankcodes\"\r\n    \"currency\": \"BRL\",\r\n    \"orderId\": \"123abc\",\r\n    \"redirectUrl\": \"https://your-custom-url.com\",\r\n    \"bankAccount\": {\r\n        \"bankCode\": \"001\",\r\n        \"agency\": \"3568\",\r\n        \"accountCode\": \"2146543\",\r\n        \"digit\": \"3\",\r\n        \"type\": 1\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/deposits",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deposits"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Insert deposit - Bank Transference",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"playerCode\": \"123\",\r\n    \"name\": \"Example Client\",\r\n    \"cpf\": \"77729552000\",\r\n    \"email\": \"customer_email@email.com\",\r\n    \"dateOfBirth\": 915494400,\r\n    \"cep\": \"01234567\",\r\n    \"phone\": \"5511789789875\",\r\n    \"value\": 100.0,\r\n    \"format\": 1,\r\n    \"targetAccount\": \"001\",\r\n    \"currency\": \"BRL\",\r\n    \"orderId\": \"123abc\",\r\n    \"bankAccount\": {\r\n        \"bankCode\": \"001\",\r\n        \"agency\": \"3568\",\r\n        \"accountCode\": \"2146543\",\r\n        \"digit\": \"3\",\r\n        \"type\": 1\r\n    }\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/deposits",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\r\n    \"id\": 6,\r\n    \"date\": 1721754084975,\r\n    \"value\": 100.0,\r\n    \"format\": \"Bank Transference\",\r\n    \"customer\": {\r\n        \"id\": 2,\r\n        \"registry\": \"12345678900\",\r\n        \"email\": \"customer_email@email.com\",\r\n        \"phone\": \"5511123456789\",\r\n        \"name\": \"Example Client\"\r\n    },\r\n    \"referenceCode\": null,\r\n    \"targetAccountDTO\": {\r\n        \"bankCode\": \"001\",\r\n        \"agency\": \"1234-9\",\r\n        \"accountCode\": \"12345\",\r\n        \"digit\": \"3\",\r\n        \"company\": \"SAFE WAY GESTÃO DE RECURSOS FINANCEIROS LTDA\",\r\n        \"cnpj\": \"01.123.165/0001-40\",\r\n        \"bankCodeEnum\": \"BANCOBRASIL\"\r\n    },\r\n    \"paymentText\": null,\r\n    \"displayLink\": \"null\",\r\n    \"error\": null,\r\n    \"complianceStatusDescription\": \"Aceita\",\r\n    \"formatCode\": 1,\r\n    \"dateMask\": \"23/07/2024 14:01\",\r\n    \"valueMask\": \"100,00\"\r\n}"
+            },
+            {
+              "name": "Insert deposit - PIX",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"playerCode\": \"123\",\r\n  \"name\": \"Example Client\",\r\n  \"cpf\": \"12345678900\",\r\n  \"email\": \"customer_email@email.com\",\r\n  \"dateOfBirth\": 915494400,\r\n  \"cep\": \"01234567\",\r\n  \"phone\": \"5511789789875\",\r\n  \"value\": 100.0,\r\n  \"format\": 3,\r\n  \"currency\": \"BRL\",\r\n  \"orderId\": \"123abcd\",\r\n  \"redirectUrl\": \"https://google.com\" // OPTIONAL\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/deposits",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\r\n    \"id\": 1,\r\n    \"date\": 1721417791369,\r\n    \"value\": 100.0,\r\n    \"format\": \"PIX\",\r\n    \"customer\": {\r\n        \"id\": 1,\r\n        \"registry\": \"77729552000\",\r\n        \"email\": \"customer_email@email.com\",\r\n        \"phone\": \"5511789789875\",\r\n        \"name\": \"Example Client\"\r\n    },\r\n    \"referenceCode\": \"123abcd777000001\",\r\n    \"targetAccountDTO\": null,\r\n    \"paymentText\": \"00020101021226850014br.gov.bcb.pix2563qrcodepix.bb.com.br/pix/v2/196aed3f-7c16-4eb5-b90a-c627d3c7c4c15204000053039865802BR5925SAFE WAY GESTAO DE RECURS6009SAO PAULO62070503***6304B0EF\",\r\n    \"displayLink\": \"https://safeway-tests.web.app/checkout/pix/433C7982BB182A75DBF8DC01E7165EBDB70ACD10CD92DC4B5934E50E4EAE887C14713CAD98F941C26938B9A37A094BED3E7CE74A12C9B0484A61271A0D10C5D0A43F8876016CA7E8F0A2536611072FD60B048D25B99D9A23B852498C51F7DA1BEF5D2D136754506A1073CA632B5C69B791581D10FB951A957E4CB31154EBA0FBBF37219C0BDF60DDE399F8197EB54683CACEF4E02609C901?redirectUrl=https://google.com\",\r\n    \"error\": null,\r\n    \"formatCode\": 3,\r\n    \"dateMask\": \"19/07/2024 16:36\",\r\n    \"valueMask\": \"100,00\",\r\n    \"complianceStatusDescription\": \"Erro ao se comunicar com compliance\"\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Bankcodes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/deposits/bankCodes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deposits",
+                "bankCodes"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits/bankCodes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits",
+                    "bankCodes"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": \"001\",\n        \"description\": \"Banco do Brasil S.A.\"\n    },\n    {\n        \"id\": \"237\",\n        \"description\": \"Bradesco S.A.\"\n    },\n    {\n        \"id\": \"341\",\n        \"description\": \"Itaú Unibanco S.A.\"\n    },\n    {\n        \"id\": \"033\",\n        \"description\": \"Banco Santander\"\n    }\n]"
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits/bankCodes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits",
+                    "bankCodes"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\r\n    \"error\": \"unauthorized\",\r\n    \"error_description\": \"Full authentication is required to access this resource\"\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "Find Deposit By OrderID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/deposits/order-id/:orderId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deposits",
+                "order-id",
+                ":orderId"
+              ],
+              "variable": [
+                {
+                  "key": "orderId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits/order-id/:orderId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits",
+                    "order-id",
+                    ":orderId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "orderId",
+                      "value": "123abc"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"value\": 5000,\n    \"format\": \"PIX\",\n    \"status\": \"Received\",\n    \"customer\": {\n        \"id\": 410,\n        \"registry\": \"12345678900\",\n        \"email\": \"test-customer@example.com\",\n        \"phone\": null,\n        \"name\": \"Example Customer\",\n        \"balance\": 0,\n        \"dateOfBirth\": 852084000000,\n        \"cep\": null,\n        \"pep\": null,\n        \"flag\": null,\n        \"test\": false\n    },\n    \"orderId\": \"123abc\",\n    \"date\": 1704895549254,\n    \"targetAccount\": null,\n    \"companyName\": \"Example Company\",\n    \"bankAccount\": null,\n    \"payer\": {\n        \"id\": 410,\n        \"registry\": \"12345678900\",\n        \"name\": \"Example Customer\"\n    },\n    \"dateMask\": \"10/01/2024 11:05:49\",\n    \"customerRegistry\": \"12345678900\",\n    \"customerName\": \"Example Customer\",\n    \"valueMask\": \"50,00\",\n    \"complianceStatusDescription\": \"Aceita\"\n}"
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits/order-id/:depositOrderID",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits",
+                    "order-id",
+                    ":depositOrderID"
+                  ],
+                  "variable": [
+                    {
+                      "key": "depositOrderID",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"unauthorized\",\n    \"error_description\": \"Full authentication is required to access this resource\"\n}"
+            },
+            {
+              "name": "404",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits/order-id/:orderId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits",
+                    "order-id",
+                    ":orderId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "orderId",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"timestamp\": 1721417294018,\r\n    \"status\": 404,\r\n    \"error\": \"Não encontrado\",\r\n    \"message\": \"Depósito não encontrado! orderId: 1\",\r\n    \"path\": \"/deposits/order-id/1\"\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Statuses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/deposits/statuses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deposits",
+                "statuses"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits/statuses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits",
+                    "statuses"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"description\": \"Processing\",\n        \"name\": null\n    },\n    {\n        \"id\": 2,\n        \"description\": \"Received\",\n        \"name\": null\n    }\n]"
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/deposits/statuses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "deposits",
+                    "statuses"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"error\": \"unauthorized\",\r\n    \"error_description\": \"Full authentication is required to access this resource\"\r\n}"
+            }
+          ]
+        }
+      ],
+      "description": "The **Deposits resources** are essential for managing deposit transactions. It allows the creation, simulation and administration of deposit activities, ensuring funds are processed and tracked accurately.\n\n# Creating a deposit\n\nThere are 3 possible formats to create a deposit:\n\n- PIX\n    \n- Bank Transference\n    \n- Billet\n    \n\nPIX is the recommended way, as its confirmation is instant.\n\n## POST /deposits\n\nIn the body of the request, inform the format Enum on the \"format\" property in the body of the request.\n\nIf all the sent data is valid, the deposit will be created and in the body, you will receive the checkout URL on the \"displayLink\" property, as well as the \"paymentText\" property informing the PIX payment code."
+    },
+    {
+      "name": "Withdrawals",
+      "item": [
+        {
+          "name": "List all withdrawals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/withdrawals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "withdrawals"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": true
+                },
+                {
+                  "key": "linesPerPage",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "date",
+                  "disabled": true
+                },
+                {
+                  "key": "direction",
+                  "value": "DESC",
+                  "disabled": true
+                },
+                {
+                  "key": "id",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "dateBegin",
+                  "value": "01/01/2024 00:00",
+                  "disabled": true
+                },
+                {
+                  "key": "dateEnd",
+                  "value": "01/01/2024 23:59",
+                  "disabled": true
+                },
+                {
+                  "key": "registry",
+                  "value": "12345678900",
+                  "disabled": true
+                },
+                {
+                  "key": "name",
+                  "value": "Example Customer",
+                  "disabled": true
+                },
+                {
+                  "key": "receiverName",
+                  "value": "Example Receiver",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "1,2,3",
+                  "disabled": true
+                },
+                {
+                  "key": "orderId",
+                  "value": "123abc",
+                  "disabled": true
+                },
+                {
+                  "key": "externalId",
+                  "value": "123-abc",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    "1"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "linesPerPage",
+                      "value": "10",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "orderBy",
+                      "value": "date",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "direction",
+                      "value": "DESC",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "id",
+                      "value": "1",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "dateBegin",
+                      "value": "01/01/2024 00:00",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "dateEnd",
+                      "value": "01/01/2024 23:59",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "registry",
+                      "value": "12345678900",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "name",
+                      "value": "Example Customer",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "receiverName",
+                      "value": "Example Receiver",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "1,2,3",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "orderId",
+                      "value": "123abc",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "externalId",
+                      "value": "123-abc",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\r\n    \"content\": [\r\n        {\r\n            \"id\": 750,\r\n            \"value\": 100,\r\n            \"status\": \"Processing\",\r\n            \"customer\": {\r\n                \"id\": 322,\r\n                \"registry\": \"12345678995\",\r\n                \"email\": \"customeremail@gmail.com\",\r\n                \"phone\": \"(11) 12121-2121\",\r\n                \"name\": \"Example Client\",\r\n                \"balance\": 5000,\r\n                \"dateOfBirth\": 948240000000,\r\n                \"cep\": \"2730\",\r\n                \"pep\": false,\r\n                \"flag\": \"Verde\",\r\n                \"test\": false\r\n            },\r\n            \"date\": 1715173022338,\r\n            \"orderId\": \"22029522\",\r\n            \"companyName\": \"Example Company\",\r\n            \"bankAccount\": null,\r\n            \"statusDescription\": null,\r\n            \"bankReceipt\": null,\r\n            \"totalWithdrawalValue\": null,\r\n            \"externalId\": null,\r\n            \"transferType\": \"CPF\",\r\n            \"apiSetup\": null,\r\n            \"pixKey\": \"12345678995\",\r\n            \"receiver\": null,\r\n            \"end2endId\": null,\r\n            \"paymentDate\": null,\r\n            \"valueMask\": \"1,00\",\r\n            \"dateMask\": \"08/05/2024 09:57:02\",\r\n            \"complianceStatusDescription\": \"Aceita\",\r\n            \"customerName\": \"Example Client\",\r\n            \"customerRegistry\": \"12345678995\",\r\n            \"totalWithdrawalValueMask\": \"R$ 0,00\",\r\n            \"paymentDateMask\": \"\"\r\n        },\r\n        {\r\n            \"id\": 749,\r\n            \"value\": 2000,\r\n            \"status\": \"Received\",\r\n            \"customer\": {\r\n                \"id\": 322,\r\n                \"registry\": \"12345678995\",\r\n                \"email\": \"customeremail@gmail.com\",\r\n                \"phone\": \"(11) 12121-2121\",\r\n                \"name\": \"Example Client\",\r\n                \"balance\": 5000,\r\n                \"dateOfBirth\": 948240000000,\r\n                \"cep\": \"2730\",\r\n                \"pep\": false,\r\n                \"flag\": \"Verde\",\r\n                \"test\": false\r\n            },\r\n            \"date\": 1715173002416,\r\n            \"orderId\": \"2209522\",\r\n            \"companyName\": \"Example Company\",\r\n            \"bankAccount\": null,\r\n            \"statusDescription\": null,\r\n            \"bankReceipt\": null,\r\n            \"totalWithdrawalValue\": null,\r\n            \"externalId\": null,\r\n            \"transferType\": \"CPF\",\r\n            \"apiSetup\": null,\r\n            \"pixKey\": \"12345678995\",\r\n            \"receiver\": null,\r\n            \"end2endId\": null,\r\n            \"paymentDate\": 1715173010203,\r\n            \"valueMask\": \"20,00\",\r\n            \"dateMask\": \"08/05/2024 09:56:42\",\r\n            \"complianceStatusDescription\": \"Aceita\",\r\n            \"customerName\": \"Example Client\",\r\n            \"customerRegistry\": \"12345678995\",\r\n            \"totalWithdrawalValueMask\": \"R$ 0,00\",\r\n            \"paymentDateMask\": \"08/05/2024 09:56:50\"\r\n        }\r\n    ],\r\n    \"pageable\": {\r\n        \"sort\": {\r\n            \"sorted\": true,\r\n            \"unsorted\": false,\r\n            \"empty\": false\r\n        },\r\n        \"offset\": 0,\r\n        \"pageSize\": 25,\r\n        \"pageNumber\": 0,\r\n        \"unpaged\": false,\r\n        \"paged\": true\r\n    },\r\n    \"last\": true,\r\n    \"totalPages\": 1,\r\n    \"totalElements\": 2,\r\n    \"size\": 25,\r\n    \"number\": 0,\r\n    \"sort\": {\r\n        \"sorted\": true,\r\n        \"unsorted\": false,\r\n        \"empty\": false\r\n    },\r\n    \"first\": true,\r\n    \"numberOfElements\": 2,\r\n    \"empty\": false\r\n}\r\n"
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"unauthorized\",\n    \"error_description\": \"Full authentication is required to access this resource\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Find Withdrawal by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/withdrawals/:withdrawalID",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "withdrawals",
+                ":withdrawalID"
+              ],
+              "variable": [
+                {
+                  "key": "withdrawalID",
+                  "value": "1",
+                  "description": "Withdrawal identifier"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/:withdrawalID",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    ":withdrawalID"
+                  ],
+                  "variable": [
+                    {
+                      "key": "withdrawalID",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\r\n    \"id\": 1,\r\n    \"value\": 100,\r\n    \"status\": \"Processing\",\r\n    \"customer\": {\r\n        \"id\": 7,\r\n        \"registry\": \"12345678900\",\r\n        \"email\": \"example-customer@email.com\",\r\n        \"phone\": \"5511123456789\",\r\n        \"name\": \"Example Customer\",\r\n        \"balance\": 3211,\r\n        \"dateOfBirth\": 12412,\r\n        \"cep\": null,\r\n        \"pep\": false,\r\n        \"flag\": \"Verde\",\r\n        \"test\": false\r\n    },\r\n    \"date\": 124124124,\r\n    \"orderId\": \"123-abc\",\r\n    \"companyName\": \"Example Company\",\r\n    \"bankAccount\": null,\r\n    \"statusDescription\": null,\r\n    \"bankReceipt\": null,\r\n    \"totalWithdrawalValue\": 200,\r\n    \"externalId\": null,\r\n    \"transferType\": \"CPF\",\r\n    \"pixKey\": \"12345678900\",\r\n    \"receiver\": null,\r\n    \"end2endId\": \"E123456\",\r\n    \"paymentDate\": null,\r\n    \"totalWithdrawalValueMask\": \"3,00\",\r\n    \"paymentDateMask\": \"\",\r\n    \"valueMask\": \"1,00\",\r\n    \"dateMask\": \"19/07/2024 15:10:45\",\r\n    \"customerRegistry\": \"12345678900\",\r\n    \"customerName\": \"Example Customer\",\r\n    \"complianceStatusDescription\": \"Aceita\"\r\n}"
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/:withdrawalID",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    ":withdrawalID"
+                  ],
+                  "variable": [
+                    {
+                      "key": "withdrawalID",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"unauthorized\",\n    \"error_description\": \"Full authentication is required to access this resource\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Withdrawal - Bank Account",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"playerCode\": \"123\",\r\n  \"name\": \"Example customer\",\r\n  \"cpf\": \"12345678900\",\r\n  \"email\": \"example-customer@email.com\",\r\n  \"dateOfBirth\": 915494400,\r\n  \"cep\": \"12345678\",\r\n  \"phone\": \"11121223451\",\r\n  \"value\": 10.0,\r\n  \"currency\": \"BRL\",\r\n  \"orderId\": \"123abc\",\r\n  \"bankAccount\": {\r\n    \"bankCode\": \"001\",\r\n    \"agency\": \"12345\",\r\n    \"accountCode\": \"134543\",\r\n    \"digit\": \"6\",\r\n    \"type\": 1,\r\n    \"receiverCpfCnpj\":\"12345678900\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/withdrawals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "withdrawals"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"playerCode\": \"123\",\r\n  \"name\": \"Example customer\",\r\n  \"cpf\": \"12345678900\",\r\n  \"email\": \"example-customer@email.com\",\r\n  \"dateOfBirth\": 915494400,\r\n  \"cep\": \"12345678\",\r\n  \"phone\": \"11121223451\",\r\n  \"value\": 10.0,\r\n  \"currency\": \"BRL\",\r\n  \"orderId\": \"123abc\",\r\n  \"bankAccount\": {\r\n    \"bankCode\": \"001\",\r\n    \"agency\": \"12345\",\r\n    \"accountCode\": \"134543\",\r\n    \"digit\": \"6\",\r\n    \"type\": 1,\r\n    \"receiverCpfCnpj\":\"12345678900\"\r\n  }\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\r\n    \"id\": 942,\r\n    \"value\": 1000,\r\n    \"status\": \"PROCESSING\",\r\n    \"date\": 1722970132692,\r\n    \"currency\": \"BRL\",\r\n    \"externalId\": \"1gs473e6-14ec-4168-641e-53ac8vdae643\",\r\n    \"statusDescription\": null,\r\n    \"transferType\": \"BANK_ACCOUNT\",\r\n    \"destinationBankCode\": null,\r\n    \"pixKey\": null,\r\n    \"end2endId\": null,\r\n    \"paymentDate\": null,\r\n    \"receiver\": null,\r\n    \"companyName\": \"Example company\",\r\n    \"orderId\": \"123abcde\",\r\n    \"customer\": {\r\n        \"id\": 1152,\r\n        \"registry\": \"12345678900\",\r\n        \"email\": \"example-customer@email.com\",\r\n        \"phone\": \"11121223451\",\r\n        \"name\": \"Example customer\"\r\n    },\r\n    \"bankAccount\": {\r\n        \"id\": 21,\r\n        \"bankCode\": \"BANCOBRASIL\",\r\n        \"type\": \"CHECKING\",\r\n        \"agency\": \"12345\",\r\n        \"accountCode\": \"134543\",\r\n        \"digit\": \"6\",\r\n        \"registry\": \"12345678900\",\r\n        \"associateId\": null,\r\n        \"bexsId\": null,\r\n        \"typeDescription\": \"Conta Corrente\"\r\n    },\r\n    \"transferBatch\": null,\r\n    \"apiSetup\": \"SANDBOX_PROVIDER\",\r\n    \"type\": \"OUT\",\r\n    \"valueMask\": \"10,00\",\r\n    \"dateMask\": \"06/08/2024 15:48\",\r\n    \"statusEnumDescription\": \"Processing\",\r\n    \"complianceStatusDescription\": \"Aceita\"\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Withdrawal - Pix",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"playerCode\": \"123\",\r\n  \"name\": \"Example customer\",\r\n  \"cpf\": \"12345678900\",\r\n  \"email\": \"example-customer@email.com\",\r\n  \"pixKey\": \"12345678900\",\r\n  \"dateOfBirth\": 915494400,\r\n  \"cep\": \"12345678\",\r\n  \"phone\": \"11121223451\",\r\n  \"value\": 10.0,\r\n  \"currency\": \"BRL\",\r\n  \"orderId\": \"123abc\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/withdrawals/pix-key/:pixKeyType",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "withdrawals",
+                "pix-key",
+                ":pixKeyType"
+              ],
+              "variable": [
+                {
+                  "key": "pixKeyType",
+                  "value": "1",
+                  "description": "Pix key type. See on \"List Key Types\""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"playerCode\": \"123\",\r\n  \"name\": \"Example customer\",\r\n  \"cpf\": \"12345678900\",\r\n  \"email\": \"example-customer@email.com\",\r\n  \"pixKey\": \"12345678900\",\r\n  \"dateOfBirth\": 915494400,\r\n  \"cep\": \"12345678\",\r\n  \"phone\": \"11121223451\",\r\n  \"value\": 10.0,\r\n  \"currency\": \"BRL\",\r\n  \"orderId\": \"123abc\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/pix-key/:pixKeyType",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    "pix-key",
+                    ":pixKeyType"
+                  ],
+                  "variable": [
+                    {
+                      "key": "pixKeyType",
+                      "value": "1",
+                      "description": "Pix key type. See on \"List Key Types\""
+                    }
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 943,\n    \"value\": 1000,\n    \"status\": \"PROCESSING\",\n    \"customer\": {\n        \"id\": 1153,\n        \"name\": \"Example customer\",\n        \"registry\": \"12345678900\",\n        \"email\": \"example-customer@email.com\",\n        \"phone\": \"11121223451\"\n    },\n    \"date\": 1722970430109,\n    \"orderId\": \"123abc\",\n    \"companyName\": \"Example Company\",\n    \"bankAccount\": null,\n    \"statusDescription\": null,\n    \"bankReceipt\": null,\n    \"totalWithdrawalValue\": null,\n    \"externalId\": \"f75cdb37-b838-4f12-b268-cd680e6j8910\",\n    \"transferType\": \"CPF\",\n    \"apiSetup\": null,\n    \"pixKey\": \"12345678900\",\n    \"receiver\": null,\n    \"end2endId\": null,\n    \"paymentDate\": null,\n    \"customerRegistry\": \"12345678900\",\n    \"customerName\": \"Example customer\",\n    \"paymentDateMask\": \"\",\n    \"valueMask\": \"10,00\",\n    \"dateMask\": \"06/08/2024 15:53:50\",\n    \"statusEnumDescription\": \"Processing\",\n    \"complianceStatusDescription\": \"Aceita\",\n    \"totalWithdrawalValueMask\": \"R$ 0,00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Key Types",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/withdrawals/key-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "withdrawals",
+                "key-types"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/key-types",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    "key-types"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"description\": \"CPF\",\n        \"name\": null\n    },\n    {\n        \"id\": 2,\n        \"description\": \"Dados bancários\",\n        \"name\": null\n    },\n    {\n        \"id\": 3,\n        \"description\": \"EMAIL\",\n        \"name\": null\n    },\n    {\n        \"id\": 4,\n        \"description\": \"TELEFONE\",\n        \"name\": null\n    },\n    {\n        \"id\": 5,\n        \"description\": \"CHAVE_ALEATORIA\",\n        \"name\": null\n    }\n]"
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/key-types",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    "key-types"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"unauthorized\",\n    \"error_description\": \"Full authentication is required to access this resource\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Bankcodes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/withdrawals/bankCodes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "withdrawals",
+                "bankCodes"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/bankCodes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    "bankCodes"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": \"001\",\n        \"description\": \"Banco do Brasil S.A.\"\n    },\n    {\n        \"id\": \"237\",\n        \"description\": \"Bradesco S.A.\"\n    },\n    {\n        \"id\": \"341\",\n        \"description\": \"Itaú Unibanco S.A.\"\n    },\n    {\n        \"id\": \"033\",\n        \"description\": \"Banco Santander\"\n    }\n]"
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/bankCodes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    "bankCodes"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"unauthorized\",\n    \"error_description\": \"Full authentication is required to access this resource\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Find Withdrawal by Order ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/withdrawals/order-id/:withdrawalOrderID",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "withdrawals",
+                "order-id",
+                ":withdrawalOrderID"
+              ],
+              "variable": [
+                {
+                  "key": "withdrawalOrderID",
+                  "value": "123abc"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/order-id/:withdrawalOrderID",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    "order-id",
+                    ":withdrawalOrderID"
+                  ],
+                  "variable": [
+                    {
+                      "key": "withdrawalOrderID",
+                      "value": "123abc"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 343,\n    \"value\": 10,\n    \"status\": \"Received\",\n    \"customer\": {\n        \"id\": 2,\n        \"registry\": \"12345678900\",\n        \"email\": \"example-customer@email.com\",\n        \"phone\": \"5511123456789\",\n        \"name\": \"Example Customer\",\n        \"balance\": -10901000,\n        \"dateOfBirth\": 12312313,\n        \"cep\": null,\n        \"pep\": false,\n        \"flag\": \"Verde\",\n        \"test\": false\n    },\n    \"date\": 123123123,\n    \"orderId\": \"123abc\",\n    \"companyName\": \"Example Company\",\n    \"bankAccount\": null,\n    \"statusDescription\": null,\n    \"bankReceipt\": null,\n    \"totalWithdrawalValue\": 10,\n    \"externalId\": null,\n    \"transferType\": \"CPF\",\n    \"apiSetup\": null,\n    \"pixKey\": \"12345678900\",\n    \"receiver\": null,\n    \"end2endId\": \"E123456\",\n    \"paymentDate\": null,\n    \"dateMask\": \"16/11/2023 15:05:56\",\n    \"customerRegistry\": \"12345678900\",\n    \"customerName\": \"Example Customer\",\n    \"valueMask\": \"10,00\",\n    \"complianceStatusDescription\": \"Aceita\",\n    \"totalWithdrawalValueMask\": \"10,00\",\n    \"paymentDateMask\": \"\"\n}"
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/:withdrawalOrderId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    ":withdrawalOrderId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "withdrawalOrderId",
+                      "value": "123abc"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"unauthorized\",\n    \"error_description\": \"Full authentication is required to access this resource\"\n}"
+            },
+            {
+              "name": "404",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/:withdrawalOrderId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    ":withdrawalOrderId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "withdrawalOrderId",
+                      "value": "123abc"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"timestamp\": 1721417716617,\n    \"status\": 404,\n    \"error\": \"Não encontrado\",\n    \"message\": \"Retirada não encontrada! Id: 123abc\",\n    \"path\": \"/withdrawals/123abc\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Withdrawal By Order ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/withdrawals/order-id/:withdrawalOrderID",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "withdrawals",
+                "order-id",
+                ":withdrawalOrderID"
+              ],
+              "variable": [
+                {
+                  "key": "withdrawalOrderID",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "204",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/order-id/:withdrawalOrderID",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    "order-id",
+                    ":withdrawalOrderID"
+                  ],
+                  "variable": [
+                    {
+                      "key": "withdrawalOrderID",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/order-id/:withdrawalOrderID",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    "order-id",
+                    ":withdrawalOrderID"
+                  ],
+                  "variable": [
+                    {
+                      "key": "withdrawalOrderID",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"unauthorized\",\n    \"error_description\": \"Full authentication is required to access this resource\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List  Statuses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/withdrawals/statuses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "withdrawals",
+                "statuses"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/statuses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    "statuses"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"description\": \"Processing\",\n        \"name\": null\n    },\n    {\n        \"id\": 2,\n        \"description\": \"Received\",\n        \"name\": null\n    },\n    {\n        \"id\": 3,\n        \"description\": \"Canceled\",\n        \"name\": null\n    }\n]"
+            },
+            {
+              "name": "401",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/withdrawals/statuses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "withdrawals",
+                    "statuses"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"unauthorized\",\n    \"error_description\": \"Full authentication is required to access this resource\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "The **Withdrawal resources** are essential for managing withdrawal transactions. It allows the creation and administration of withdrawal activities, ensuring funds are processed and tracked accurately.\n\n# Creating a withdrawal\n\n## POST /withdrawals\n\nUsing this endpoint, you can create a new withdrawal using the format \"Bank Account\".\n\nYou will need to use the resource \"List Bank Codes\" to get all the possible banks. The returned id is necessary to be informed on the property \"bankAccount.bankCode\", in the body of the request.\n\n---\n\n## POST /withdrawals/pix-key/{keyType}\n\nThis endpoint allows to create a withdrawal using PIX. For this, inform the key type on the request url (Key types are available to list on the \"List Key Types\" resource), and the PIX key in the property \"pixKey\", in the body of the request."
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Find your company's informations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/companies/from-token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "companies",
+                "from-token"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/companies/from-token",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "companies",
+                    "from-token"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 5,\n    \"cnpj\": \"13.232.132/1312-31\",\n    \"email\": \"company-email@email.com\",\n    \"phone\": \"(11) 12345-6789\",\n    \"url\": \"www.companywebsite.com\",\n    \"fantasyName\": \"Example Company\",\n    \"balance\": 10000,\n    \"callbackAPI\": \"WEBHOOK\",\n    \"safewayFeeIn\": 0.01,\n    \"safewayFeeOut\": 0.01,\n    \"ageRestriction\": false,\n    \"isAgent\": false,\n    \"category\": \"BET\",\n    \"depositBlocked\": false,\n    \"withdrawalBlocked\": false,\n    \"apiSettings\": {\n        \"id\": 6,\n        \"initialDocuments\": false,\n        \"payOnlySamePerson\": false,\n        \"negativeBalance\": false,\n        \"negativeBalanceValue\": null,\n        \"apiIn\": \"API_EXAMPLE\",\n        \"apiOut\": \"API_EXAMPLE\",\n        \"minDepositValue\": 20000,\n        \"maxDepositValue\": 1000000,\n        \"minWithdrawalValue\": 20000,\n        \"maxWithdrawalValue\": 1000000,\n        \"secondsToExpirePix\": 1200,\n        \"refusedProviders\": [],\n        \"apiOutCod\": 7,\n        \"apiInCod\": 7\n    },\n    \"companyGroup\": {\n        \"id\": 1,\n        \"name\": \"Example Group\",\n        \"companiesName\": []\n    },\n    \"companyGroupName\": \"Example Group\",\n    \"clientId\": \"f0d15963c8c3f39a1fc1e3b6ae0475a1\",\n    \"balanceMask\": \"10000,00\",\n    \"companyGroupId\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get your company's balance in a given date",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/companies/balance-company",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "companies",
+                "balance-company"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "20/10/2024",
+                  "description": "Date that you wish to see the balance, in the format \"dd/MM/yyyy\"",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns the company's balance value up until the given date.\n\nIf the date parameter is not passed, it will be, by default, the day before. Example:\n\n> Today: 20/10/2024 -> 19/10/2024 \n  \n\nThe date format must be passed as \"dd/MM/yyyy\"."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://test.thesafeway.com.br:9773/companies/from-token?date=20/10/2024",
+                  "protocol": "https",
+                  "host": [
+                    "test",
+                    "thesafeway",
+                    "com",
+                    "br"
+                  ],
+                  "port": "9773",
+                  "path": [
+                    "companies",
+                    "from-token"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "20/10/2024"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"balanceDate\": \"17/10/2024\",\n    \"company\": \"Your company's name\",\n    \"companyBalanceCents\": 10003400,\n    \"companyBalanceMask\": \"100.034,00\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "# GET /companies/from-token\n\nWith this resource, you can get some informations about your profile, such as your company's balance."
+    },
+    {
+      "name": "Webhooks",
+      "item": [
+        {
+          "name": "List all the active transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/webhook",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "webhook"
+              ],
+              "query": [
+                {
+                  "key": "dateBegin",
+                  "value": "2024-12-8",
+                  "description": "Initial date in format \"yyyy-mm-dd\"",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "dateEnd",
+                  "value": "2024-12-18",
+                  "description": "Maximum date in format \"yyyy-mm-dd\"",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "direction",
+                  "value": "DESC",
+                  "description": "Asc. or Desc.",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "linesPerPage",
+                  "value": "10",
+                  "description": "number of items per page",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "date",
+                  "description": "Order of the items",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "orderId",
+                  "value": null,
+                  "description": "Id of the order to filter",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "description": "page of the list",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "success",
+                  "value": null,
+                  "description": "Status to filtering",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "transactionType",
+                  "value": "1,2",
+                  "description": "1 for deposits, 2 for withdrawal, \"1,2\" for both",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/webhook",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "webhook"
+                  ],
+                  "query": [
+                    {
+                      "key": "dateBegin",
+                      "value": "2024-12-8",
+                      "description": "Initial date in format \"yyyy-mm-dd\"",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "dateEnd",
+                      "value": "2024-12-18",
+                      "description": "Maximum date in format \"yyyy-mm-dd\"",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "direction",
+                      "value": "DESC",
+                      "description": "Asc. or Desc.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "linesPerPage",
+                      "value": "10",
+                      "description": "number of items per page",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "orderBy",
+                      "value": "date",
+                      "description": "Order of the items",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "orderId",
+                      "value": null,
+                      "description": "Id of the order to filter",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "description": "page of the list",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "success",
+                      "value": null,
+                      "description": "Status to filtering",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "1,2",
+                      "description": "1 for deposits, 2 for withdrawal, \"1,2\" for both",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"content\": [\n        {\n            \"id\": 2,\n            \"orderId\": \"123abc\",\n            \"value\": 10000,\n            \"format\": 3,\n            \"currency\": \"BRL\",\n            \"status\": 1,\n            \"transactionType\": 1,\n            \"attempts\": 0,\n            \"success\": false,\n            \"active\": true,\n            \"companyId\": 5,\n            \"companyName\": \"Example Company\",\n            \"transactionId\": 3,\n            \"valueMask\": \"100,00\"\n        }\n    ],\n    \"pageable\": {\n        \"sort\": {\n            \"unsorted\": false,\n            \"sorted\": true,\n            \"empty\": false\n        },\n        \"offset\": 0,\n        \"pageNumber\": 0,\n        \"pageSize\": 10,\n        \"paged\": true,\n        \"unpaged\": false\n    },\n    \"last\": true,\n    \"totalPages\": 1,\n    \"totalElements\": 1,\n    \"size\": 10,\n    \"number\": 0,\n    \"sort\": {\n        \"unsorted\": false,\n        \"sorted\": true,\n        \"empty\": false\n    },\n    \"numberOfElements\": 1,\n    \"first\": true,\n    \"empty\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Re-sends a webhook",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/webhook/resend?orderId=12&transactionType=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "webhook",
+                "resend"
+              ],
+              "query": [
+                {
+                  "key": "orderId",
+                  "value": "12",
+                  "description": "Id of the order that must be re-sent"
+                },
+                {
+                  "key": "transactionType",
+                  "value": "1",
+                  "description": "1 for deposits, 2 for withdrawal"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/webhook/resend?orderId=123abc&transactionType=1,2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "webhook",
+                    "resend"
+                  ],
+                  "query": [
+                    {
+                      "key": "orderId",
+                      "value": "123abc",
+                      "description": "Id of the order that must be re-sent"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "1,2",
+                      "description": "1 for deposits, 2 for withdrawal"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "404",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/webhook/resend?orderId=12&transactionType=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "webhook",
+                    "resend"
+                  ],
+                  "query": [
+                    {
+                      "key": "orderId",
+                      "value": "12",
+                      "description": "Id of the order that must be re-sent"
+                    },
+                    {
+                      "key": "transactionType",
+                      "value": "1",
+                      "description": "1 for deposits, 2 for withdrawal"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\r\n    \"timestamp\": 1721751385946,\r\n    \"status\": 404,\r\n    \"error\": \"Não encontrado\",\r\n    \"message\": \"Deposito não encontrado! OrderId: 12\",\r\n    \"path\": \"/webhook/resend\"\r\n}"
+            }
+          ]
+        }
+      ],
+      "description": "The **Webhook resources** allow you to see what transactions are on the queue to be sent, as well as to re-send some transaction in case you need to receive it again.\n\n# GET /webhook\n\nUse this to see a paginated list of all the active transactions.\n\n---\n\n# POST /webhook/resend\n\nBy using this endpoint and informing an order id and its type (whether it is a deposit or a withdrawal), the webhook for this transaction will be sent again to your endpoint, even if it has already been processed."
+    },
+    {
+      "name": "Bank Accounts",
+      "item": [
+        {
+          "name": "Detail a target account for Bank Transferences",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bank-account/:targetAccountId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bank-account",
+                ":targetAccountId"
+              ],
+              "variable": [
+                {
+                  "key": "targetAccountId",
+                  "value": "001"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/bank-account/:targetAccountId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bank-account",
+                    ":targetAccountId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "targetAccountId",
+                      "value": "123"
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\r\n    \"bankCode\": \"123\",\r\n    \"agency\": \"1234-6\",\r\n    \"accountCode\": \"09876\",\r\n    \"digit\": \"5\",\r\n    \"company\": \"SAFE WAY\",\r\n    \"cnpj\": \"12.523.246/0001-80\",\r\n    \"bankCodeEnum\": \"BANKNAME\"\r\n}"
+            },
+            {
+              "name": "404",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/bank-account/:targetAccountId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bank-account",
+                    ":targetAccountId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "targetAccountId",
+                      "value": "123"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\r\n    \"timestamp\": 1721755407073,\r\n    \"status\": 400,\r\n    \"error\": \"Solicitação incorreta\",\r\n    \"message\": \"Invalid Id: 123\",\r\n    \"path\": \"/bank-account/123\"\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Bank Account's possible types",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bank-account/types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bank-account",
+                "types"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/bank-account/types",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bank-account",
+                    "types"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"description\": \"Conta Corrente\",\n        \"name\": null\n    },\n    {\n        \"id\": 2,\n        \"description\": \"Conta Poupança\",\n        \"name\": null\n    }\n]"
+            }
+          ]
+        }
+      ],
+      "description": "The **Bank Accounts Resources** are useful for transferences using the \"Bank Transference\" format.\n\n---\n\n# GET /bank-account/types\n\nThis endpoint returns the possible types for a bank account. The possible values are:\n\n- Checking Account\n    \n- Savings Account\n    \n\n---\n\n# GET /bank-account/:targetAccountId\n\nReturns the details of a Safeway account given the target id. This endpoint should be used on withdrawal using the format \"Bank Transference\".\n\nPossible values for **targetAccountId** are:\n\n- 001 (Banco do Brasil)\n    \n- 033 (Santander)\n    \n- 237 (Bradesco)\n    \n\nBy sending a valid id, all of the informations required for a bank transference will be returned, such as A**ccount code, Digit, Agency and SafeWay's CNPJ.**"
+    },
+    {
+      "name": "Settings",
+      "item": [
+        {
+          "name": "List active settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/settings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "settings"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"description\": \"Nāo enviar e-mail de confirmação de saque.\",\n        \"name\": null\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Update settings",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\r\n    { \"id\": 1 }\r\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "204",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n    { \"id\": 1 },\r\n    { \"id\": 9 }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/settings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "settings"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "List all possible setting options",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/settings/types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings",
+                "types"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/settings/types",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "settings",
+                    "types"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "description": "",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\r\n    {\r\n        \"id\": 1,\r\n        \"description\": \"Nāo enviar e-mail de confirmação de saque.\",\r\n        \"name\": null\r\n    },\r\n    {\r\n        \"id\": 2,\r\n        \"description\": \"Nāo enviar e-mail quando o admin confirma ou recusa um saque.\",\r\n        \"name\": null\r\n    }\r\n]"
+            }
+          ]
+        }
+      ],
+      "description": "The **Settings resources** allow you to control what events trigger emails, like **welcome emails, withdrawal and deposits confirmations, etc.**\n\n> Please note that these are recommended to manage through the panel, by clicking on: Your profile > Settings. \n  \n\n# GET /settings\n\nLists all the currently active settings.\n\n---\n\n# PUT /settings\n\nUpdates the active settings, by sending an array of objects containing the property \"id\" of the setting you want to change:\n\n``` json\n[ \n    {\"id\": 1}, \n    {\"id\": 2} \n]\n\n ```\n\nSend it once to activate. Send it again to disable.\n\n---\n\n# GET /settings/types\n\nUse this to list all possible settings"
+    }
+  ],
+  "auth": {
+    "type": "oauth2",
+    "oauth2": [
+      {
+        "key": "tokenRequestParams",
+        "value": [
+          {
+            "key": "username",
+            "value": "{{username}}",
+            "enabled": true,
+            "send_as": "request_body"
+          },
+          {
+            "key": "password",
+            "value": "{{password}}",
+            "enabled": true,
+            "send_as": "request_body"
+          }
+        ],
+        "type": "any"
+      },
+      {
+        "key": "grant_type",
+        "value": "password_credentials",
+        "type": "string"
+      },
+      {
+        "key": "addTokenTo",
+        "value": "header",
+        "type": "string"
+      },
+      {
+        "key": "tokenName",
+        "value": "OAuth 2.0 Token",
+        "type": "string"
+      },
+      {
+        "key": "client_authentication",
+        "value": "header",
+        "type": "string"
+      },
+      {
+        "key": "headerPrefix",
+        "value": "Bearer",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "",
+        "type": "string"
+      },
+      {
+        "key": "clientSecret",
+        "value": "{{clientSecret}}",
+        "type": "string"
+      },
+      {
+        "key": "clientId",
+        "value": "{{clientId}}",
+        "type": "string"
+      },
+      {
+        "key": "scope",
+        "value": "foo read write",
+        "type": "string"
+      },
+      {
+        "key": "accessTokenUrl",
+        "value": "{{baseUrl}}/oauth/token",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://test.thesafeway.com.br:9773",
+      "type": "string"
+    },
+    {
+      "key": "clientId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clientSecret",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
