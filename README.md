@@ -1,6 +1,6 @@
-# SafeWay API — documentação
+# TGID API — documentação
 
-Site estático com os guias da SafeWay API e a referência dos endpoints, migrado do Stoplight.
+Site estático com os guias da TGID API e a referência dos endpoints, migrado do Stoplight.
 A referência usa o [Stoplight Elements](https://github.com/stoplightio/elements) **9.0.30**.
 
 ## Estrutura

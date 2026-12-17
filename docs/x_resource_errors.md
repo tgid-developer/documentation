@@ -4,7 +4,7 @@ stoplight-id: h6gxxtpiw6yut
 
 # Response codes and errors
 
-Safeway's API uses HTTP standards for response codes. 2xx responses indicates success, 4xx responses indicates one or more errors on the client side, and 5xx responses indicates internal errors in the Safeway's server.
+TGID's API uses HTTP standards for response codes. 2xx responses indicates success, 4xx responses indicates one or more errors on the client side, and 5xx responses indicates internal errors in the TGID's server.
 
 Some of the most common errors that may appear are:
 

@@ -5,7 +5,7 @@ stoplight-id: 1hud2hqw3ebd4
 # Webhook
 ###### [Back to home](./index.md)
 
-SafeWay's webhook is a fast communication method used to receive notifications about changes of payments status, by subscribing your URL in our system.
+TGID's webhook is a fast communication method used to receive notifications about changes of payments status, by subscribing your URL in our system.
 
 The endpoint that will be registered to receive our notifications must be informed to us through a contact channel (by e-mail for example) in order to be added in our system. After that, you will receive the secret token that will be used for the [signature generation](#signature) (a required parameter for the validation of the webhook requisitions).
 
@@ -52,7 +52,7 @@ Every event is sent through a POST HTTPS request with a JSON payload.
 }
 ```
 
-- **orderId**: The ID of the transaction in your system, used for identification in SafeWay.
+- **orderId**: The ID of the transaction in your system, used for identification in TGID.
 - **value**: Amount of the transaction in cents (_**Long value**_). For the actual amount in Reais, just divide the number by 100.
 - **format**: Deposits only. Format of the transference, with the possible values being:
   - 1: Bank transference <br/>
@@ -113,7 +113,7 @@ For more details about each status, refer to [Deposits statuses](../reference/Sa
 }
 ```
 
-- **orderId**: The ID of the transaction in your system, used for identification in SafeWay.
+- **orderId**: The ID of the transaction in your system, used for identification in TGID.
 - **value**: Amount of the transaction in cents. For the actual amount in Reais, just divide the number by 100.
 - **format**: Always 4 (Credit card).
 - **date**: Transaction creation date (timestamp).
@@ -129,7 +129,7 @@ For more details about each status, refer to [Deposits statuses](../reference/Sa
 - **currency**: Currency used in the transaction.
 - **customerName**: Name of the customer that owns the card.
 - **customerDocumentNumber**: CPF/CNPJ of the customer.
-- **cardId**: SafeWay's internal ID of the saved card.
+- **cardId**: TGID's internal ID of the saved card.
 - **cardLastFourDigits**: Last four digits of the card.
 - **cardHolderName**: Name printed on the card.
 - **installments**: Number of installments.
@@ -201,7 +201,7 @@ public Boolean isSignatureValid(String safewaySignatureHeader, String jsonPayloa
   }
 
   /*
-    Step 3: Compare the encoded signature with the signature sent by Safeway.
+    Step 3: Compare the encoded signature with the signature sent by TGID.
   */
   return Objects.equals(encodedHashcode, signature);
 }
@@ -244,7 +244,7 @@ function isSignatureValid(safewaySignatureHeader, jsonPayload) {
       throw new Error("Failed to calculate hmac-sha256");
   }
 
-  // Step 3: Compare the encoded signature with the signature sent by Safeway.
+  // Step 3: Compare the encoded signature with the signature sent by TGID.
   return encodedHashcode === signature;
 }
 
@@ -289,7 +289,7 @@ def is_signature_valid(safeway_signature_header, json_payload):
     except Exception as e:
         raise RuntimeError("Failed to calculate hmac-sha256") from e
 
-    # Step 3: Compare the encoded signature with the signature sent by Safeway.
+    # Step 3: Compare the encoded signature with the signature sent by TGID.
     return encoded_hashcode == signature
 
 # Example usage:

@@ -4,24 +4,24 @@ stoplight-id: ert61ym3thmww
 
 # Credit Card Deposits
 
-A credit card deposit can be created through a SafeWay-Hosted Payment Page (Non-Transparent Checkout), through a Self-Hosted Payment Page (Transparent Checkout), or by charging a previously saved card. This page also covers card tokenization to protect sensitive data, status tracking through webhooks and queries, refunds, and chargebacks raised by end customers.
+A credit card deposit can be created through a TGID-Hosted Payment Page (Non-Transparent Checkout), through a Self-Hosted Payment Page (Transparent Checkout), or by charging a previously saved card. This page also covers card tokenization to protect sensitive data, status tracking through webhooks and queries, refunds, and chargebacks raised by end customers.
 
-## SafeWay-Hosted Payment Page (Non-Transparent Checkout)
+## TGID-Hosted Payment Page (Non-Transparent Checkout)
 
-You create a checkout and forward the returned payment link to the customer, who enters the card data and submits the payment on a SafeWay-hosted page.
+You create a checkout and forward the returned payment link to the customer, who enters the card data and submits the payment on a TGID-hosted page.
 
 ```mermaid
 sequenceDiagram
     actor Customer
     participant Back as Merchant back-end
-    participant SafeWay
+    participant TGID
 
-    Back->>SafeWay: Create checkout
-    SafeWay-->>Back: Payment link
+    Back->>TGID: Create checkout
+    TGID-->>Back: Payment link
     Back-->>Customer: Forward payment link
-    Customer->>SafeWay: Submits card data on the SafeWay page
-    SafeWay->>SafeWay: Process payment
-    SafeWay--)Back: Webhook on status changes
+    Customer->>TGID: Submits card data on the TGID page
+    TGID->>TGID: Process payment
+    TGID--)Back: Webhook on status changes
 ```
 
 ## Self-Hosted Payment Page (Transparent Checkout)
@@ -33,19 +33,19 @@ sequenceDiagram
     actor Customer
     participant Front as Merchant front-end
     participant Back as Merchant back-end
-    participant SafeWay
+    participant TGID
 
     Customer->>Front: Submits card data
     Front->>Back: Request tokenization data
-    Back->>SafeWay: Get tokenization data
-    SafeWay-->>Back: Tokenization data
+    Back->>TGID: Get tokenization data
+    TGID-->>Back: Tokenization data
     Back-->>Front: Tokenization data
     Front->>Front: Tokenize card with the SafeWay SDK
     Front->>Back: Card token
-    Back->>SafeWay: Create credit card deposit with the token
-    SafeWay->>SafeWay: Process payment
-    SafeWay-->>Back: Deposit creation response
-    SafeWay--)Back: Webhook on status changes
+    Back->>TGID: Create credit card deposit with the token
+    TGID->>TGID: Process payment
+    TGID-->>Back: Deposit creation response
+    TGID--)Back: Webhook on status changes
 ```
 
 ## Tokenization

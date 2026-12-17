@@ -6,19 +6,19 @@ title: Introduction
 
 <div style="text-align: center; margin-bottom: 32px;">
   <img src="https://i.imgur.com/O0osJe6.png" style="margin: 16px auto;" />
-  <h1>SafeWay API</h1>
+  <h1>TGID API</h1>
   <p style="font-size: 22px;">Detailed documentation</p>
 </div>
 
 <div>
-  <!-- <p>Safeway is the digital payment system </p> -->
-  <p>Here you will find all the documentation for the SafeWay API.</p>
+  <!-- <p>TGID is the digital payment system </p> -->
+  <p>Here you will find all the documentation for the TGID API.</p>
   <p>Before navigating through it, its recommended that you read these general orientations:</p>
 </div>
 
 ## Pix
 
-Pix is an instant payment method from Brazil, and its the standard method used for Safeway's withdrawals and deposits.
+Pix is an instant payment method from Brazil, and its the standard method used for TGID's withdrawals and deposits.
 You can read more about it in the [Pix](./resource_pix.md) section.
 
 ## Credit Card
@@ -29,7 +29,7 @@ You can also accept deposits by credit card. See the [Credit Card Deposits](./re
 
 For making requests to any endpoint, it is required that your authorization token is sent in the header "Authorization" of the requisition, and its recommended that, if your system has at least one fixed IP Address, it is informed to us, to be added to our **whitelist**. 
 
-Safeway's authentication is made with the [OAuth 2.0](https://oauth.net/2/) protocol, and you can read more about this and the Whitelist in the [Authentication](./resource_authentication.md) section.
+TGID's authentication is made with the [OAuth 2.0](https://oauth.net/2/) protocol, and you can read more about this and the Whitelist in the [Authentication](./resource_authentication.md) section.
 
 ## Postman Collection
 To see all of our endpoints and some example requests, we offer a collection of requests, which can be imported to Postman.
@@ -40,7 +40,7 @@ To create a fork of the collection, click on the button:
 
 ## Sandbox
 
-For testing purposes, SafeWay has a sandbox environment, which can be accessed through the URL <b>https://test.thesafeway.com.br:9773</b>, using the tokens that were sent to you.
+For testing purposes, TGID has a sandbox environment, which can be accessed through the URL <b>https://test.thesafeway.com.br:9773</b>, using the tokens that were sent to you.
 
 ## Production
 
@@ -49,7 +49,7 @@ The production environment can be accessed through the URL <b>https://pxapi.thes
 
 ## Risk analysis
 
-Safeway's system includes important risk analysis validations, which apply specific security rules to identify transactions with unusually high values or excessive request frequency.
+TGID's system includes important risk analysis validations, which apply specific security rules to identify transactions with unusually high values or excessive request frequency.
 For detailed information about rules and standard customer's limitations, refer to the [Withdrawal Risk Analysis](./resource_withdrawal.md#risk-monitoring) section. 
 
 ## Webhook

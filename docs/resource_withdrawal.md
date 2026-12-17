@@ -53,7 +53,7 @@ Method | Function |
 
 ## Risk Monitoring
 
-For each transaction performed on Safeway, a maximum operation limit is defined for the customer.
+For each transaction performed on TGID, a maximum operation limit is defined for the customer.
 In most cases, this limit is set to 25,000 per transaction.
 
 For withdrawal operations, additional rules are applied.
@@ -62,7 +62,7 @@ If any of the following conditions are met, the user will be temporarily blocked
 - The same CPF submits 10 withdrawal requests within 30 minutes.
 - The same CPF attempts to withdraw more than 50,000 within a single day.
 
-When a transaction is flagged for risk analysis, the Safeway team will contact you to confirm the pending operations.
+When a transaction is flagged for risk analysis, the TGID team will contact you to confirm the pending operations.
 
 These security checks can be disabled upon formal request via email.
 

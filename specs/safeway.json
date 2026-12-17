@@ -1,10 +1,10 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "SafeWay",
-    "description": "Safeway API",
+    "title": "TGID",
+    "description": "TGID API",
     "contact": {
-      "name": "SafeWay",
+      "name": "TGID",
       "url": "https://thesafeway.com.br/",
       "email": "contato@thesafeway.com.br"
     },
@@ -597,7 +597,7 @@
             }
           }
         },
-        "description": "Lists the possible statuses of a withdrawal and its codes. \r\n\r\n> #### Important to know\r\n>\r\n> To see all the possible statuses for a withdrawal, its important to make a request to this endpoint. \r\n\r\nSome of the possible values are: \r\n\r\nCode | Description | Explanation\r\n---------|----------|---------\r\n 1 | Processing | It's the initial status when a withdrawal is requested.\r\n 2 | Received | The withdrawal was transfered and completed.\r\n 3 | Canceled | The withdrawal was manually canceled either in the panel or through the [Cancel Withdrawal](SafeWay.json/paths/~1withdrawals~1order-id~1{orderId}/delete) endpoint.\r\n 4 | Pending | The withdrawal is waiting for some condition to be continued.\r\n 5 | Rejected | The withdrawal could not be made because of one or more of the following conditions: <br/> - The user has any restriction in our compliance module; <br/> - The company does not have enough balance; <br/> - The company does not have enough balance; <br/> - The user is underaged and the company does not allow it; <br/> - The withdrawal was manually rejected by one of the Safeway's admins;\r\n 6 | Refunded | The withdrawal request was initialized or made, but an error happened (either in the provider or in Safeway's system).\r\n 7 | Pending documents | The withdrawal will be created with this status if the user exceeded the initial limit and is required to send their basic documents. After sending the required documents and being approved by Safeway's administrators, the withdrawal will have the status \"Processing\" and follow the regular flux.\r\n 8 | Pending income | The withdrawal will be created with this status if the user exceeded the new limit after sending the initial documents, and is required to declare its incomings. After sending it and being approved by Safeway's administrators, the withdrawal will have the status \"Processing\" and follow the regular flux."
+        "description": "Lists the possible statuses of a withdrawal and its codes. \r\n\r\n> #### Important to know\r\n>\r\n> To see all the possible statuses for a withdrawal, its important to make a request to this endpoint. \r\n\r\nSome of the possible values are: \r\n\r\nCode | Description | Explanation\r\n---------|----------|---------\r\n 1 | Processing | It's the initial status when a withdrawal is requested.\r\n 2 | Received | The withdrawal was transfered and completed.\r\n 3 | Canceled | The withdrawal was manually canceled either in the panel or through the [Cancel Withdrawal](SafeWay.json/paths/~1withdrawals~1order-id~1{orderId}/delete) endpoint.\r\n 4 | Pending | The withdrawal is waiting for some condition to be continued.\r\n 5 | Rejected | The withdrawal could not be made because of one or more of the following conditions: <br/> - The user has any restriction in our compliance module; <br/> - The company does not have enough balance; <br/> - The company does not have enough balance; <br/> - The user is underaged and the company does not allow it; <br/> - The withdrawal was manually rejected by one of the TGID's admins;\r\n 6 | Refunded | The withdrawal request was initialized or made, but an error happened (either in the provider or in TGID's system).\r\n 7 | Pending documents | The withdrawal will be created with this status if the user exceeded the initial limit and is required to send their basic documents. After sending the required documents and being approved by TGID's administrators, the withdrawal will have the status \"Processing\" and follow the regular flux.\r\n 8 | Pending income | The withdrawal will be created with this status if the user exceeded the new limit after sending the initial documents, and is required to declare its incomings. After sending it and being approved by TGID's administrators, the withdrawal will have the status \"Processing\" and follow the regular flux."
       }
     },
     "/withdrawals/key-types": {
@@ -822,7 +822,7 @@
             }
           }
         },
-        "description": "Deposit creation is a key method in SafeWay API: It’s where all intention of payment start’s off.  When creating a deposit, the user informs the intention to deposit, the amount (value x) and identify from which account the amount is coming from.\r\n\r\n## Bank account validation\r\nDue to some recent laws, it is recommended that the bank account used to pay the deposit be validated in your system. \r\n\r\nThis information is obtainable through the webhook response.\r\n\r\n> Although it is not currently available for real validations, it is possible to send a\r\n> mocked bank account for testing. **This is possible by using the attribute \"registeredBankAccount\"**.\r\n\r\n### Sending an account to test the validation flux\r\nBy sending the \"registeredBankAccount\" property with the mocked values below, it will go through the step of account validation.\r\n\r\n<!-- theme: warning -->\r\n> For the object to be valid, the properties **must have the exact following values**. Otherwise, it will be considered invalid, and the deposit's creation will fail:\r\n>\r\n> **Account Code**: 2367458 | **Agency**: 8976 |\r\n> **Digit**: 2 | **Bank Code**: 234 | **Type**: 1\r\n\r\n```json\r\n// Deposit creation DTO\r\n{\r\n    \"value\": \"...\",\r\n    \"orderId\": \"...\",\r\n    ...\r\n    // These are the values to include in the deposit's body, that will return a success\r\n    \"registeredBankAccount\": {\r\n        \"accountCode\": \"2367458\",\r\n        \"agency\": \"8976\",\r\n        \"digit\": \"2\",\r\n        \"bankCode\": \"234\",\r\n        \"type\": 1\r\n    }\r\n}\r\n```\r\n\r\n### Using the returned bank account for validation\r\nTo verify the bank account used to pay the deposit on your system, use the property \"bankAccount\" from the webhook.\r\n\r\n```json\r\n// Webhook's message example\r\n{\r\n    \"orderId\": \"ABC123\",\r\n    \"value\": 1500,\r\n    \"format\": 3,\r\n    ...\r\n    // Object used to validate\r\n    \"bankAccount\":{\r\n        \"bankCode\":\"104\",\r\n        \"agency\":\"1234\",\r\n        \"accountCode\":\"123456789\",\r\n        \"digit\": \"0\",\r\n        \"type\":\"CHECKING\",\r\n        \"ispb\":\"00360305\",\r\n        \"registry\":\"01626242801\",\r\n        \"typeDescription\":\"Conta Corrente\"\r\n    }\r\n}\r\n```\r\n\r\n### Summary\r\n- If the attribute `registeredBankAccount` is not present, this validation will be ignored;\r\n- If it is present in the creation DTO and the values matches the **mocked account**, the deposit's creation will proceed;\r\n- If it is present, but the values **are not the mocked ones**, an error will be returned and the flux will be interrupted."
+        "description": "Deposit creation is a key method in TGID API: It’s where all intention of payment start’s off.  When creating a deposit, the user informs the intention to deposit, the amount (value x) and identify from which account the amount is coming from.\r\n\r\n## Bank account validation\r\nDue to some recent laws, it is recommended that the bank account used to pay the deposit be validated in your system. \r\n\r\nThis information is obtainable through the webhook response.\r\n\r\n> Although it is not currently available for real validations, it is possible to send a\r\n> mocked bank account for testing. **This is possible by using the attribute \"registeredBankAccount\"**.\r\n\r\n### Sending an account to test the validation flux\r\nBy sending the \"registeredBankAccount\" property with the mocked values below, it will go through the step of account validation.\r\n\r\n<!-- theme: warning -->\r\n> For the object to be valid, the properties **must have the exact following values**. Otherwise, it will be considered invalid, and the deposit's creation will fail:\r\n>\r\n> **Account Code**: 2367458 | **Agency**: 8976 |\r\n> **Digit**: 2 | **Bank Code**: 234 | **Type**: 1\r\n\r\n```json\r\n// Deposit creation DTO\r\n{\r\n    \"value\": \"...\",\r\n    \"orderId\": \"...\",\r\n    ...\r\n    // These are the values to include in the deposit's body, that will return a success\r\n    \"registeredBankAccount\": {\r\n        \"accountCode\": \"2367458\",\r\n        \"agency\": \"8976\",\r\n        \"digit\": \"2\",\r\n        \"bankCode\": \"234\",\r\n        \"type\": 1\r\n    }\r\n}\r\n```\r\n\r\n### Using the returned bank account for validation\r\nTo verify the bank account used to pay the deposit on your system, use the property \"bankAccount\" from the webhook.\r\n\r\n```json\r\n// Webhook's message example\r\n{\r\n    \"orderId\": \"ABC123\",\r\n    \"value\": 1500,\r\n    \"format\": 3,\r\n    ...\r\n    // Object used to validate\r\n    \"bankAccount\":{\r\n        \"bankCode\":\"104\",\r\n        \"agency\":\"1234\",\r\n        \"accountCode\":\"123456789\",\r\n        \"digit\": \"0\",\r\n        \"type\":\"CHECKING\",\r\n        \"ispb\":\"00360305\",\r\n        \"registry\":\"01626242801\",\r\n        \"typeDescription\":\"Conta Corrente\"\r\n    }\r\n}\r\n```\r\n\r\n### Summary\r\n- If the attribute `registeredBankAccount` is not present, this validation will be ignored;\r\n- If it is present in the creation DTO and the values matches the **mocked account**, the deposit's creation will proceed;\r\n- If it is present, but the values **are not the mocked ones**, an error will be returned and the flux will be interrupted."
       }
     },
     "/deposits/statuses": {
@@ -872,7 +872,7 @@
             }
           }
         },
-        "description": "Lists the formats of the deposit and its codes. The possible values are: <br/><br/>\n\n**1: Bank transference** <br/>\nTransference using the bank account and agency informations. <br/>\n\n**2: Billet** <br/>\nBillet is a printed or virtual voucher with a barcode, payment details, and customer information. It can take one or two days to be received after payment.\n\n**3: Pix** <br/>\nThe default payment method in Safeway. To more details about Pix, check [this section](../docs/resource_pix.md)"
+        "description": "Lists the formats of the deposit and its codes. The possible values are: <br/><br/>\n\n**1: Bank transference** <br/>\nTransference using the bank account and agency informations. <br/>\n\n**2: Billet** <br/>\nBillet is a printed or virtual voucher with a barcode, payment details, and customer information. It can take one or two days to be received after payment.\n\n**3: Pix** <br/>\nThe default payment method in TGID. To more details about Pix, check [this section](../docs/resource_pix.md)"
       }
     },
     "/deposits/bankCodes": {
@@ -947,7 +947,7 @@
         "tags": [
           "Bank account"
         ],
-        "summary": "Returns the details of a Safeway account given the target id.",
+        "summary": "Returns the details of a TGID account given the target id.",
         "operationId": "findTargetAccount",
         "parameters": [
           {
@@ -972,7 +972,7 @@
             }
           }
         },
-        "description": "Returns the details of a Safeway account given the target id. This endpoint should be used on withdrawal using the format \"Bank Transference\".\r\nPossible values for targetAccountId are:\r\n- 001 (Banco do Brasil)\r\n- 033 (Santander)\r\n- 237 (Bradesco)\r\n\r\nBy sending a valid id, all of the informations required for a bank transference will be returned, such as Account code, Digit, Agency and SafeWay's CNPJ.\r\n",
+        "description": "Returns the details of a TGID account given the target id. This endpoint should be used on withdrawal using the format \"Bank Transference\".\r\nPossible values for targetAccountId are:\r\n- 001 (Banco do Brasil)\r\n- 033 (Santander)\r\n- 237 (Bradesco)\r\n\r\nBy sending a valid id, all of the informations required for a bank transference will be returned, such as Account code, Digit, Agency and TGID's CNPJ.\r\n",
         "x-stoplight": {
           "id": "t39mgwwdeb1a1"
         }
@@ -1966,7 +1966,7 @@
         "x-stoplight": {
           "id": "2vbr0vbi2s944"
         },
-        "description": "There are two ways to create a partial refund for a deposit:\r\n\r\n1. Through Safeway's panel;\r\n2. Through the API (as described below).\r\n\r\nTo create a partial refund via the API, the following rules must be observed:\r\n\r\n- It is only possible to refund deposits that have one of the following statuses:\r\n    - **Received**: The deposit was paid;\r\n    - **Requested refund**: A refund was already requested for that deposit but the total requested didn't exceed the original value;\r\n    - **Partial Refunded**: One or more refunds were processed for that deposit, but the total refunded didn't exceed the original value;\r\n- There is a limit of time to request a partial or total refund. If there are any doubts, contact the support\r\n\r\n> It is possible to get every refund for a deposit by using the [Detail Deposit by Id endpoint.](SafeWay.json/paths/~1deposits~1{id}/get)",
+        "description": "There are two ways to create a partial refund for a deposit:\r\n\r\n1. Through TGID's panel;\r\n2. Through the API (as described below).\r\n\r\nTo create a partial refund via the API, the following rules must be observed:\r\n\r\n- It is only possible to refund deposits that have one of the following statuses:\r\n    - **Received**: The deposit was paid;\r\n    - **Requested refund**: A refund was already requested for that deposit but the total requested didn't exceed the original value;\r\n    - **Partial Refunded**: One or more refunds were processed for that deposit, but the total refunded didn't exceed the original value;\r\n- There is a limit of time to request a partial or total refund. If there are any doubts, contact the support\r\n\r\n> It is possible to get every refund for a deposit by using the [Detail Deposit by Id endpoint.](SafeWay.json/paths/~1deposits~1{id}/get)",
         "requestBody": {
           "content": {
             "application/json": {
@@ -2017,7 +2017,7 @@
           "Credit Card"
         ],
         "summary": "Creates a credit card checkout",
-        "description": "Creates a checkout for the SafeWay-Hosted Payment Page (Non-Transparent Checkout). Send the returned `checkoutUrl` to the customer to submit the payment. The link is valid for 30 minutes by default, configurable per company.",
+        "description": "Creates a checkout for the TGID-Hosted Payment Page (Non-Transparent Checkout). Send the returned `checkoutUrl` to the customer to submit the payment. The link is valid for 30 minutes by default, configurable per company.",
         "operationId": "createCreditCardCheckout",
         "requestBody": {
           "required": true,
@@ -4743,7 +4743,7 @@
           "saveCard": {
             "type": "boolean",
             "default": false,
-            "description": "When true, the card is saved after a successful charge so it can be reused later for one-click and recurring charges. In the SafeWay-Hosted Payment Page (Non-Transparent Checkout) flow, the saved card's ID is sent in the webhook notification payload (`cardId`)."
+            "description": "When true, the card is saved after a successful charge so it can be reused later for one-click and recurring charges. In the TGID-Hosted Payment Page (Non-Transparent Checkout) flow, the saved card's ID is sent in the webhook notification payload (`cardId`)."
           }
         }
       },

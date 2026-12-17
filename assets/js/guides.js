@@ -160,7 +160,7 @@ async function route() {
     renderMarkdown(content, md);
     renderPager(doc);
     const item = flatItems().find((i) => docId(i.file) === doc);
-    document.title = `${item ? item.title : "Page not found"} · SafeWay API`;
+    document.title = `${item ? item.title : "Page not found"} · TGID API`;
   }
   scrollToAnchor(anchor);
 }
